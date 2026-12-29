@@ -9,8 +9,9 @@ const clamp01 = (value) => Math.min(1, Math.max(0, value))
 const CHANGE_MS = 700
 
 // The heading of the section, which is also its filter: it says what is shown, and the arrow
-// behind it opens the choice. Its words rise into place one after another (the reveal of the
-// About texts), following the scroll; after a new choice the new words rise in the same way.
+// behind it opens the choice. Its words rise into place one after another, lighting up in the
+// accent color as they arrive (the reveal of the About texts), following the scroll; after a
+// new choice the new words rise in the same way.
 export function ProjectTitle({ title, value, onChange, standard, categories }) {
   const ref = useRef(null)
   const changedAt = useRef(0)
@@ -42,10 +43,11 @@ export function ProjectTitle({ title, value, onChange, standard, categories }) {
             as="span"
             progress={progress}
             effect="rise"
-            stagger={0.12}
+            stagger={0.07}
             baseOpacity={0}
             baseRotation={0}
             enableBlur={false}
+            highlightColor="var(--color-accent)"
             containerClassName={filterStyles.titleReveal}
             textClassName={filterStyles.titleText}
             suffix={<span ref={arrow} className={filterStyles.titleChevron} style={{ '--icon': `url("${chevronIcon}")` }} aria-hidden="true" />}

@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "src/components/Projects/Lightbox.jsx": {
-    "mtime": 1798545628.5298977,
-    "seen": 1798545662.9824471,
-    "ast_hash": "00143c14c720c5b53b35433136fa7b25",
+    "mtime": 1798545944.459376,
+    "seen": 1798545982.949467,
+    "ast_hash": "9354e7f14d798a2527c2f1bebd3e1893",
     "semantic_hash": ""
   },
   "src/components/Projects/LoopVideo.jsx": {
@@ -1023,6 +1023,12 @@
     "mtime": 1798545628.496394,
     "seen": 1798545662.982464,
     "ast_hash": "62717b9e67167d3dfa654be6865d0e18",
+    "semantic_hash": ""
+  },
+  "src/components/Projects/markTone.js": {
+    "mtime": 1798545944.4202805,
+    "seen": 1798545982.9494772,
+    "ast_hash": "5988f1bf7243d42d18c5448ca150e7a3",
     "semantic_hash": ""
   },
   "package-lock.json": {

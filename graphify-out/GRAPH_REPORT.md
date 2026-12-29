@@ -1,7 +1,7 @@
-# Graph Report - portfolio-website  (2026-12-29)
+# Graph Report - portfolio-website  (2026-12-30)
 
 ## Corpus Check
-- 113 files · ~65,288 words
+- 113 files · ~65,742 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .css 23, (none) 8, .glb 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `898927cf`
+- Built from commit: `8e75672e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,8 +30,8 @@
 - CLAUDE.md
 - Content
 - react
-- example-1/de.md
-- example-1/en.md
+- futura/de.md
+- futura/en.md
 - example-2/de.md
 - example-2/en.md
 - example-3/de.md
@@ -146,13 +146,13 @@ Nodes (3): Common edits, Content, How a file is built
 Cohesion: 0.08
 Nodes (27): react, CELLS, glow(), modulo(), opacityAt(), PERIMETER, smoothstep(), TwinPerimeter() (+19 more)
 
-### Community 21 - "example-1/de.md"
+### Community 21 - "futura/de.md"
 Cohesion: 0.33
-Nodes (5): Ergebnis, Gelernt, Problem, Rückschläge, Vorgehen
+Nodes (5): Ergebnis, Gelernt, Herausforderungen, Vorgehen, Warum
 
-### Community 22 - "example-1/en.md"
+### Community 22 - "futura/en.md"
 Cohesion: 0.33
-Nodes (5): Approach, Learnt, Problem, Result, Setbacks
+Nodes (5): Approach, Challenges, Learnt, Result, Why
 
 ### Community 23 - "example-2/de.md"
 Cohesion: 0.33

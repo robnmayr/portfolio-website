@@ -24,4 +24,8 @@ Fusion 360:
   url: https://www.autodesk.com/products/fusion-360/
 QMK:
   url: https://qmk.fm/
+Shapr3D:
+  url: https://www.shapr3d.com/
+ZMK:
+  url: https://zmk.dev/
 ---

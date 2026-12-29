@@ -461,24 +461,6 @@
     "ast_hash": "aa9ebc58ac2625756547735a84eebcdc",
     "semantic_hash": ""
   },
-  "src/content/projects/example-1/de.md": {
-    "mtime": 1798542488.1743312,
-    "seen": 1798542582.3434691,
-    "ast_hash": "4b8e41fac1a41e75d7a0f2439cc27401",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/en.md": {
-    "mtime": 1798542488.1744013,
-    "seen": 1798542582.3434691,
-    "ast_hash": "4b4907b4ba8ce12b076e8c0c699ac724",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/project.md": {
-    "mtime": 1798542488.1742291,
-    "seen": 1798542582.34347,
-    "ast_hash": "d9657dd3cf2c0a9476b7b5158b10d302",
-    "semantic_hash": ""
-  },
   "src/content/projects/example-2/de.md": {
     "mtime": 1795471856.517933,
     "seen": 1795471941.825944,
@@ -738,9 +720,9 @@
     "semantic_hash": ""
   },
   "src/content/tools/tools.md": {
-    "mtime": 1794333152.2724261,
-    "seen": 1794333155.47046,
-    "ast_hash": "f764a742cccc1514105c421ee3424219",
+    "mtime": 1798584999.003481,
+    "seen": 1798585044.182518,
+    "ast_hash": "a1df142de003f57a0f0a6fb8df1791f5",
     "semantic_hash": ""
   },
   "src/content/tools/blender.svg": {
@@ -753,12 +735,6 @@
     "mtime": 1794333102.3891153,
     "seen": 1794333155.470593,
     "ast_hash": "fdb1d88cd194ae092dfb5ab6a68b8113",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/cover.webp": {
-    "mtime": 1798538776.2388184,
-    "seen": 1798538894.412172,
-    "ast_hash": "c06711cbb5f81831ecb28091a7d9b1ab",
     "semantic_hash": ""
   },
   "src/components/Projects/ProjectStack.jsx": {
@@ -851,12 +827,6 @@
     "ast_hash": "12adb222017a5663fc1d4e82fa9213ba",
     "semantic_hash": ""
   },
-  "src/content/projects/example-1/cover-wireframe.webp": {
-    "mtime": 1794414703.8644657,
-    "seen": 1795471558.974897,
-    "ast_hash": "b6126b25ee02730a0117d9a0096bb52d",
-    "semantic_hash": ""
-  },
   "src/content/projects/example-2/cover.webp": {
     "mtime": 1795471856.51714,
     "seen": 1795471941.8259819,
@@ -929,16 +899,10 @@
     "ast_hash": "89ace5d4410f6572cae63b7617916325",
     "semantic_hash": ""
   },
-  "src/content/projects/example-1/reveal.mp4": {
-    "mtime": 1798536998.3475158,
-    "seen": 1798538894.4121861,
-    "ast_hash": "7b57cd4559786161064a32886e448b50",
-    "semantic_hash": ""
-  },
   "src/components/Projects/ProjectTitle.jsx": {
-    "mtime": 1798541374.7409194,
-    "seen": 1798541402.2886772,
-    "ast_hash": "0f4ca4f5172d3c9fa22590772509f96e",
+    "mtime": 1798587342.5080764,
+    "seen": 1798587350.6955252,
+    "ast_hash": "0935fdcd53e4317e6f3142c58f7c5efa",
     "semantic_hash": ""
   },
   "src/components/Projects/Lightbox.jsx": {
@@ -953,72 +917,6 @@
     "ast_hash": "ce432ce0d11c124724850299a8d2d514",
     "semantic_hash": ""
   },
-  "src/content/projects/example-1/photo-desk.webp": {
-    "mtime": 1798542436.5105412,
-    "seen": 1798542582.343503,
-    "ast_hash": "30ab395d0cd8f0ee7015336c452b1331",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-dark.webp": {
-    "mtime": 1798542435.5364833,
-    "seen": 1798542582.343504,
-    "ast_hash": "c404aef18479d137ea42dd29ca9a872e",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-desk.webp": {
-    "mtime": 1798542436.100803,
-    "seen": 1798542582.343505,
-    "ast_hash": "312b729acfc0c21b2f448a40feed978e",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-keys.webp": {
-    "mtime": 1798542435.9574804,
-    "seen": 1798542582.343505,
-    "ast_hash": "f00ee21423973c584bc159f3eab831a8",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-knob.webp": {
-    "mtime": 1798542435.8165262,
-    "seen": 1798542582.3435059,
-    "ast_hash": "6359ed611ccdc93f3ead4bc433754ee7",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-layers.webp": {
-    "mtime": 1798542435.6809196,
-    "seen": 1798542582.343507,
-    "ast_hash": "7c4f89a7b66769b039e2d4c5de721ffe",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-room-close.webp": {
-    "mtime": 1798542436.3966603,
-    "seen": 1798542582.343507,
-    "ast_hash": "cf3535a18723e728d49906c4a1f50a98",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-room.webp": {
-    "mtime": 1798542436.2518659,
-    "seen": 1798542582.343508,
-    "ast_hash": "01b3365b8b0644e873bb86a9bc4352cd",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/render-white.webp": {
-    "mtime": 1798542435.397017,
-    "seen": 1798542582.343508,
-    "ast_hash": "fd143e47b189ac0b693e73a72885c4e7",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/typing-poster.webp": {
-    "mtime": 1798542435.255393,
-    "seen": 1798542582.343509,
-    "ast_hash": "636e88d86272fa972fe24dd891e354cb",
-    "semantic_hash": ""
-  },
-  "src/content/projects/example-1/typing.mp4": {
-    "mtime": 1798542433.9362779,
-    "seen": 1798542582.34352,
-    "ast_hash": "4bc97a868316e236f3b93940fac9ef40",
-    "semantic_hash": ""
-  },
   "src/components/Projects/spinOnHover.js": {
     "mtime": 1798545628.496394,
     "seen": 1798545662.982464,
@@ -1029,6 +927,96 @@
     "mtime": 1798545944.4202805,
     "seen": 1798545982.9494772,
     "ast_hash": "5988f1bf7243d42d18c5448ca150e7a3",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/de.md": {
+    "mtime": 1798587826.1953442,
+    "seen": 1798587828.481196,
+    "ast_hash": "4d33edfb1c59116e8871f422fb6e0707",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/en.md": {
+    "mtime": 1798587826.1955106,
+    "seen": 1798587828.481196,
+    "ast_hash": "d899e78fc1f64acd1dab8c8ba1b57305",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/project.md": {
+    "mtime": 1798587146.3364205,
+    "seen": 1798587153.65111,
+    "ast_hash": "f83e17de0049033648e14af45c92c3bb",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/cover.webp": {
+    "mtime": 1798538776.2388184,
+    "seen": 1798585044.182545,
+    "ast_hash": "c06711cbb5f81831ecb28091a7d9b1ab",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/photo-desk.webp": {
+    "mtime": 1798542436.5105412,
+    "seen": 1798585044.182546,
+    "ast_hash": "30ab395d0cd8f0ee7015336c452b1331",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/render-dark.webp": {
+    "mtime": 1798542435.5364833,
+    "seen": 1798585044.1825469,
+    "ast_hash": "c404aef18479d137ea42dd29ca9a872e",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/render-desk.webp": {
+    "mtime": 1798542436.100803,
+    "seen": 1798585044.1825469,
+    "ast_hash": "312b729acfc0c21b2f448a40feed978e",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/render-keys.webp": {
+    "mtime": 1798542435.9574804,
+    "seen": 1798585044.182548,
+    "ast_hash": "f00ee21423973c584bc159f3eab831a8",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/render-knob.webp": {
+    "mtime": 1798542435.8165262,
+    "seen": 1798585044.182548,
+    "ast_hash": "6359ed611ccdc93f3ead4bc433754ee7",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/render-layers.webp": {
+    "mtime": 1798542435.6809196,
+    "seen": 1798585044.182549,
+    "ast_hash": "7c4f89a7b66769b039e2d4c5de721ffe",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/render-room-close.webp": {
+    "mtime": 1798542436.3966603,
+    "seen": 1798585044.182549,
+    "ast_hash": "cf3535a18723e728d49906c4a1f50a98",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/render-white.webp": {
+    "mtime": 1798542435.397017,
+    "seen": 1798585044.1825511,
+    "ast_hash": "fd143e47b189ac0b693e73a72885c4e7",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/typing-poster.webp": {
+    "mtime": 1798542435.255393,
+    "seen": 1798585044.1825511,
+    "ast_hash": "636e88d86272fa972fe24dd891e354cb",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/reveal.mp4": {
+    "mtime": 1798536998.3475158,
+    "seen": 1798585044.182553,
+    "ast_hash": "7b57cd4559786161064a32886e448b50",
+    "semantic_hash": ""
+  },
+  "src/content/projects/futura/typing.mp4": {
+    "mtime": 1798542433.9362779,
+    "seen": 1798585044.182554,
+    "ast_hash": "4bc97a868316e236f3b93940fac9ef40",
     "semantic_hash": ""
   },
   "package-lock.json": {
