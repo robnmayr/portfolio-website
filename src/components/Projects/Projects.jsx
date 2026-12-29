@@ -4,6 +4,9 @@ import { useLanguage } from '../../context/LanguageContext'
 import { ProjectDialog } from './ProjectDialog'
 import { ProjectFilter } from './ProjectFilter'
 import { ProjectStack } from './ProjectStack'
+import { ProjectStage } from './ProjectStage'
+import { ProjectTitle } from './ProjectTitle'
+import { PROJECT_HEADING, PROJECT_VIEW } from './projectsConfig'
 import styles from './Projects.module.css'
 
 // The projects come from the folders in src/content/projects/ (see the README
@@ -50,27 +53,38 @@ export function Projects() {
   const visible = indicesFor(current)
   const openProject = ordered.find((project) => project.slug === opened?.slug)
 
+  const filterProps = { value: current, onChange: setFilter, standard, categories }
+  // What the heading says for this choice (`filter.titles` in projects.md).
+  const title = t.projects.filter.titles?.[current] ?? [...standard, ...categories].find((option) => option.value === current)?.label
+
+  const header = PROJECT_HEADING === 'title' ? (
+    <header className={styles.titleHeader}>
+      <ProjectTitle title={title} {...filterProps} />
+    </header>
+  ) : (
+    <header className={`${styles.header} ${PROJECT_VIEW === 'stage' ? styles.compact : ''}`}>
+      <div>
+        <h2 className={styles.heading}>{t.nav.projects}</h2>
+        {t.projects.intro && <p className={styles.intro}>{t.projects.intro}</p>}
+      </div>
+      <ProjectFilter {...filterProps} />
+    </header>
+  )
+  const onOpen = (project, byKeyboard) => setOpened({ slug: project.slug, byKeyboard })
+
   return (
     <section id="projects" className={styles.projects} aria-label={t.nav.projects}>
-      {/* The first cards move in once this element has scrolled into view (ProjectStack). */}
-      <div ref={trackRef} className={styles.track}>
-        <div className={styles.stage}>
-          <header className={styles.header}>
-            <div>
-              <h2 className={styles.heading}>{t.nav.projects}</h2>
-              {t.projects.intro && <p className={styles.intro}>{t.projects.intro}</p>}
-            </div>
-            <ProjectFilter value={current} onChange={setFilter} standard={standard} categories={categories} />
-          </header>
-
-          <ProjectStack
-            projects={ordered}
-            visible={visible}
-            trackRef={trackRef}
-            onOpen={(project, byKeyboard) => setOpened({ slug: project.slug, byKeyboard })}
-          />
+      {PROJECT_VIEW === 'folder' ? (
+        // The first cards move in once this element has scrolled into view (ProjectStack).
+        <div ref={trackRef} className={styles.track}>
+          <div className={styles.stage}>
+            {header}
+            <ProjectStack projects={ordered} visible={visible} trackRef={trackRef} onOpen={onOpen} />
+          </div>
         </div>
-      </div>
+      ) : (
+        <ProjectStage projects={visible.map((index) => ordered[index])} filterKey={current} header={header} onOpen={onOpen} />
+      )}
 
       {openProject && (
         <ProjectDialog

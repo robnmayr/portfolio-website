@@ -15,11 +15,28 @@ filter:
   featured: Featured
   all: All projects
   categories: Categories
+  # The heading of the section for each choice (it is the filter too).
+  # One entry per category below; where one is missing, only its name is shown.
+  titles:
+    featured: Featured projects
+    all: All projects
+    hardware: Hardware projects
+    research: Research projects
+    assistive: Assistive tech projects
+    interaction: Human-machine projects
 
 # What screen readers announce for the front card, and for the tab of a card behind it
 # ({title} becomes the project's title).
 showProject: "Show project: {title}"
 openLabel: "Open project: {title}"
+
+# The button under the shown project.
+details: Click for details
+
+# The button in the project window that takes the 3D model apart and puts it together
+# again.
+explode: Explode
+assemble: Assemble
 
 # The close button of a project's window (screen reader label).
 close: Close
@@ -38,6 +55,11 @@ loadError: The 3D model could not be loaded.
 # Small headings in a project's window.
 tools: Tools & tech
 gallery: Gallery
+# The enlarged view of the pictures and videos: what screen readers say for a tile
+# ({title} becomes its description), and the two arrows.
+enlarge: "Enlarge: {title}"
+previous: Previous
+next: Next
 
 # What screen readers announce while a project's 3D model loads.
 loading: Loading the 3D model

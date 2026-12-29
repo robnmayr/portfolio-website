@@ -15,11 +15,28 @@ filter:
   featured: Ausgewählte
   all: Alle Projekte
   categories: Kategorien
+  # Die Überschrift des Bereichs je nach Auswahl (sie ist zugleich der Filter).
+  # Für jede Kategorie unten ein Eintrag; fehlt einer, steht dort nur ihr Name.
+  titles:
+    featured: Ausgewählte Projekte
+    all: Alle Projekte
+    hardware: Projekte zu Hardware
+    research: Projekte zur Forschung
+    assistive: Projekte zu Assistiver Technologie
+    interaction: Projekte zu Mensch-Maschine
 
 # Was Screenreader für die vorderste Karte und für den Tab einer Karte dahinter
 # ansagen ({title} wird zum Titel des Projekts).
 showProject: "Projekt anzeigen: {title}"
 openLabel: "Projekt öffnen: {title}"
+
+# Das Label am Mauszeiger über der Vorschau eines Projekts.
+details: Für Details klicken
+
+# Der Knopf im Projektfenster, der das 3D-Modell in seine Teile auffächert und wieder
+# zusammensetzt.
+explode: Auffächern
+assemble: Zusammensetzen
 
 # Der Schließen-Button des Projektfensters (Label für Screenreader).
 close: Schließen
@@ -38,6 +55,11 @@ loadError: Das 3D-Modell konnte nicht geladen werden.
 # Kleine Überschriften im Projektfenster.
 tools: Tools & Tech
 gallery: Galerie
+# Die vergrößerte Ansicht der Bilder und Videos: was der Screenreader für eine Kachel sagt
+# ({title} wird zu ihrer Beschreibung) und die beiden Pfeile.
+enlarge: "Vergrößern: {title}"
+previous: Vorheriges
+next: Nächstes
 
 # Was Screenreader ansagen, solange das 3D-Modell eines Projekts lädt.
 loading: 3D-Modell wird geladen

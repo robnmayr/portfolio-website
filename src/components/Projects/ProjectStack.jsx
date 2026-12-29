@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { DITHER_CELL, ditherTile } from './ditherTile'
+import { FolderCover } from './FolderCover'
 import { stepFor, TAB_H, TAB_H_SIDE, useCardStack } from './useCardStack'
 import styles from './ProjectStack.module.css'
 
@@ -290,15 +291,15 @@ export function ProjectStack({ projects, visible, trackRef, onOpen }) {
                   <p className={styles.summary}>{project.summary}</p>
                 </div>
                 {cover && (
-                  <img
-                    className={styles.cover}
+                  <FolderCover
+                    model={project.model}
+                    view={project.modelView}
+                    front={isFront}
                     src={cover}
                     alt={project.coverAlt}
-                    draggable={false}
                     style={{ ...coverBlend(coverBackground, theme), objectFit: project.card.coverFit, objectPosition: project.card.coverPosition }}
                   />
                 )}
-                {cover && <span className={styles.fade} aria-hidden="true" />}
                 {project.soon && <span className={styles.badge}>{t.projects.soon}</span>}
               </div>
             </div>

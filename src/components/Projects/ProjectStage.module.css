@@ -1,0 +1,306 @@
+/* The projects one at a time (ProjectStage.jsx). The track is one screen plus one step of
+   scrolling per project; the stage stays on screen meanwhile. Everything on the stage stands
+   in one column with one left edge: heading, window, title. */
+.track {
+  --step: 90svh;
+  position: relative;
+  height: calc(var(--count) * var(--step) + 100svh);
+}
+
+.stage {
+  /* The window is 16:10 and as wide as the height of the screen allows: what is left of the
+     height beside the header, the heading (measured, it can take two lines) and the texts
+     below. */
+  --ratio: 1.6;
+  --column: min(100%, max(20rem, calc((100svh - var(--header-height) - 12.25rem - var(--title-height, 3.75rem)) * var(--ratio))));
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  min-height: 30rem;
+  padding: calc(var(--header-height) + var(--space-3)) var(--page-gutter) var(--space-3);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: var(--column);
+  margin-inline: auto;
+}
+
+.window {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  width: 100%;
+}
+
+/* All projects lie in the same place, inside one frame; which one is seen is set from the
+   scroll position. */
+.window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+  border-radius: 1.5rem;
+  pointer-events: none;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  container-type: size;
+  -webkit-mask-size: 12px 12px;
+  mask-size: 12px 12px;
+  image-rendering: pixelated;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+/* A transparent picture, framed around its object, with some air to the frame. */
+.frame {
+  position: relative;
+  display: block;
+  flex: none;
+  width: min(88cqw, calc(84cqh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+}
+
+.frame img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  image-rendering: auto;
+}
+
+.picture {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.model {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+.model canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Over the window: the click that opens the details and the label at the pointer. */
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem;
+  background: none;
+  cursor: pointer;
+}
+
+.hit[data-soon] {
+  cursor: default;
+}
+
+.hit:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* The pill is nearly white; an edge and a deeper shadow keep it apart from light videos.
+   (The component sets its shadow itself, hence !important.) */
+.cursorPill {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.16),
+    0 6px 18px rgb(0 0 0 / 0.28) !important;
+}
+
+.cursorLabel {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #161616;
+}
+
+/* Below the window: title with category and the short text at the left, a pill per project that
+   fills as you scroll at the right. */
+.below {
+  display: flex;
+  align-items: flex-start; /* the pills stay level with the title */
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.captions {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.captions .caption {
+  grid-area: 1 / 1;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.more {
+  display: none;
+  margin-left: 0.3em;
+  font-family: var(--font-accent);
+  font-size: 0.6em;
+}
+
+.summary {
+  max-width: 36rem;
+  margin: 0;
+  font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.1rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  /* The category stands on the title's baseline (on its last line, if it takes two). */
+  align-items: baseline;
+  align-items: last baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+}
+
+.category {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 65%, transparent);
+}
+
+/* The same pills as the section navigation in the header (SectionNav.module.css): size,
+   spacing and colors. These fill as you scroll. */
+.dashes {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+}
+
+.dash {
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dash:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.line {
+  display: block;
+  width: 2.5rem;
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 35%, transparent);
+  transition: background-color 0.2s ease;
+}
+
+.dash:hover .line {
+  background: var(--color-text);
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (hover: none) {
+  .more {
+    display: inline;
+  }
+}
+
+@media (max-width: 700px) {
+  /* A little smaller, so that the category still fits beside the title; a long title takes
+     it to the next line. */
+  .title {
+    font-size: 1.35rem;
+  }
+
+  .titleRow {
+    column-gap: var(--space-2);
+  }
+
+  .below {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .captions {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Without motion: no pinning, one project below the other. */
+.still {
+  --column: min(100%, 60rem);
+  position: static;
+  height: auto;
+}
+
+.still .column {
+  gap: var(--space-8);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

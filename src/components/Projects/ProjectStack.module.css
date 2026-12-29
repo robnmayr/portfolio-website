@@ -266,6 +266,51 @@
   pointer-events: none;
 }
 
+/* A cut-out picture: its object, whole, in the lower 60% (FolderCover.jsx). The frame is the
+   largest box of the object's proportions (--ratio) that fits, measured in cqw / cqh. */
+.object {
+  position: absolute;
+  right: var(--body-pad);
+  bottom: var(--body-pad);
+  left: var(--body-pad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(60% - var(--body-pad));
+  container-type: size;
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  flex: none;
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+}
+
+.frame img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.model {
+  position: absolute;
+  right: var(--body-pad);
+  bottom: var(--space-3);
+  left: var(--body-pad);
+  height: calc(60% - var(--space-3));
+  pointer-events: none;
+}
+
+.model canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .badge {
   position: absolute;
   z-index: 2;

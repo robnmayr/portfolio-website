@@ -5,11 +5,13 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { getLenisInstance } from '../../lib/lenisInstance'
 import { TwinPerimeter } from '../dotmatrix/TwinPerimeter'
 import { ProjectContent } from './ProjectContent'
+import { spinOnHover } from './spinOnHover'
 import { ToggleGroupItem, ToggleGroupRoot } from '../smoothui/ToggleGroup'
 import ditherIcon from '../../assets/icons/chess.svg'
 import cleanIcon from '../../assets/icons/eye.svg'
 import resetIcon from '../../assets/icons/refresh.svg'
 import alertIcon from '../../assets/icons/square-alert.svg'
+import layersIcon from '../../assets/icons/layers.svg'
 import styles from './ProjectDialog.module.css'
 
 // The 3D viewer brings three.js with it, so it is only fetched when a project with
@@ -28,6 +30,8 @@ const MODEL_LOOK = {
   grayscale: false,
   levels: 3,
   environmentIntensity: 0.25,
+  // The light along the edges: white, dimmed (at full strength the white parts lose all shading).
+  highlight: '#8c8c8c',
   roughness: 0.15,
   scale: 3,
   // The model is scaled to fill this share of the container, whatever its shape (so on
@@ -85,8 +89,10 @@ export function ProjectDialog({ project, onClose }) {
   const [modelFailed, setModelFailed] = useState(false)
   // 'dither' or 'clean' (the model as it is, without the dither).
   const [look, setLook] = useState('dither')
+  // Whether the model has parts to take apart, and whether it is taken apart.
+  const [explodable, setExplodable] = useState(false)
+  const [exploded, setExploded] = useState(false)
   const closingRef = useRef(false)
-  const spinningRef = useRef(false)
 
   // Starts the 3D viewer, or reports that it cannot run here.
   const showModel = () => {
@@ -174,21 +180,6 @@ export function ProjectDialog({ project, onClose }) {
     timeline.timeScale(1.5).reverse()
   }
 
-  // The X button turns half way around, quickly, when the pointer comes onto it.
-  const spinClose = (event) => {
-    const button = closeRef.current
-    if (event.pointerType !== 'mouse' || !button || spinningRef.current) return
-    spinningRef.current = true
-    gsap.to(button, {
-      rotation: '+=180',
-      duration: 0.3,
-      ease: 'power2.inOut',
-      onComplete: () => {
-        spinningRef.current = false
-      },
-    })
-  }
-
   // Puts the 3D view back to where it started; the icon turns once, clockwise.
   const resetView = () => {
     viewerRef.current?.resetView()
@@ -233,7 +224,7 @@ export function ProjectDialog({ project, onClose }) {
           className={styles.close}
           aria-label={t.projects.close}
           onClick={requestClose}
-          onPointerEnter={spinClose}
+          onPointerEnter={spinOnHover}
         >
           <span className={styles.icon} aria-hidden="true" />
         </button>
@@ -263,6 +254,9 @@ export function ProjectDialog({ project, onClose }) {
                   onLoad={() => setModelLoaded(true)}
                   onError={() => setModelFailed(true)}
                   dither={look === 'dither'}
+                  exploded={exploded}
+                  explodeAuto={project.explodeAuto}
+                  onExplodable={setExplodable}
                   {...MODEL_LOOK}
                   cameraElevation={project.modelView.elevation}
                   cameraAzimuth={project.modelView.azimuth}
@@ -295,6 +289,19 @@ export function ProjectDialog({ project, onClose }) {
                   <span className={styles.pixelIcon} style={{ '--icon': `url("${cleanIcon}")` }} aria-hidden="true" />
                 </ToggleGroupItem>
               </ToggleGroupRoot>
+            )}
+            {/* The model's parts apart or together, at the bottom on the right. */}
+            {project.model && modelLoaded && !modelFailed && explodable && (
+              <button
+                type="button"
+                className={styles.explode}
+                aria-pressed={exploded}
+                title={exploded ? t.projects.assemble : t.projects.explode}
+                onClick={() => setExploded((value) => !value)}
+              >
+                <span className={styles.pixelIcon} style={{ '--icon': `url("${layersIcon}")` }} aria-hidden="true" />
+                <span className={styles.explodeText}>{exploded ? t.projects.assemble : t.projects.explode}</span>
+              </button>
             )}
           </div>
           <div className={styles.content}>

@@ -2,16 +2,21 @@
 # Beispieltext für das Projektfenster. Ersetze alles in dieser Datei durch eigene Texte.
 title: Beispielprojekt eins
 summary: Eine kompakte, kabellose Tastatur, entworfen und gebaut von der ersten Skizze bis zur letzten Tastenkappe.
-coverAlt: Linienzeichnung einer kompakten Tastatur in schräger Aufsicht
+coverAlt: Rendering der Tastatur mit schwarzen Tastenkappen, silbernem Drehregler und orangefarbenem Licht
 links:
   github: Code auf GitHub
   demo: Live-Demo
 gallery:
-  - Die fertige Tastatur von oben
-  - Die Platine vor dem Zusammenbau
-  - Nahaufnahme der Tastenschalter
-  - Das Gehäuse als erste Skizze
-  - Ein Rendering des Tastenkappen-Sets
+  - "Tippen auf der gebauten Tastatur, orangefarbenes Licht unter dem Gehäuse"
+  - "Rendering vor hellem Hintergrund"
+  - "Rendering vor dunklem Hintergrund mit orangefarbenem Licht"
+  - "Die Schichten: Tastenkappen, Schalter, Platine und Gehäuseteile"
+  - "Der Drehregler aus der Nähe"
+  - "Die Tastenkappen aus der Nähe"
+  - "Die gebaute Tastatur auf dem Schreibtisch"
+  - "Rendering am Schreibtisch mit Maus und Monitoren"
+  - "Rendering vor den beiden Monitorarmen"
+  - "Rendering des ganzen Arbeitsplatzes"
 ---
 
 Eine Tastatur für Menschen, die den ganzen Tag schreiben und programmieren: klein, leise und mit genau so vielen Tasten wie nötig. (Beispieltext.)

@@ -72,6 +72,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { explodeModel } from "../Projects/explodeModel";
 
 export type DitherMethod = "bayer" | "halftone" | "floyd";
 
@@ -121,6 +123,12 @@ export interface DitheredObjectOptions {
   /** Let the user zoom with the scroll wheel or pinch. */
   zoom?: boolean;
   /** Spin the camera around the object turntable-style. */
+  /** Take the model apart (when it can be: see onExplodable). */
+  exploded?: boolean;
+  /** Also take apart a model without named parts, body by body. */
+  explodeAuto?: boolean;
+  /** Told after loading whether this model can be taken apart. */
+  onExplodable?: ((value: boolean) => void) | null;
   autoRotate?: boolean;
   /** Turntable speed when autoRotate is on. */
   autoRotateSpeed?: number;
@@ -179,6 +187,9 @@ const DEFAULTS: Required<DitheredObjectOptions> = {
   floatSpeed: 2,
   orbit: true,
   zoom: false,
+  exploded: false,
+  explodeAuto: false,
+  onExplodable: null,
   autoRotate: false,
   autoRotateSpeed: 2,
   fov: 65,
@@ -874,6 +885,10 @@ function disposeObject(root: THREE.Object3D) {
   });
 }
 
+const EXPLODE_SECONDS = 1.1;
+const ASSEMBLE_HOLD = 0.35; // seconds it floats apart while the canvas fades in
+const EXPLODE_ELEVATION = 24; // degrees: low enough to see between the layers
+
 export function createDitheredObject(
   elements: DitheredObjectElements,
   options: DitheredObjectOptions = {},
@@ -1076,6 +1091,20 @@ export function createDitheredObject(
   let model: THREE.Object3D | null = null;
   let modelMaxDim = 1;
   let modelBox = new THREE.Box3();
+  // Taking apart: how to (null when the model cannot be), how far it is (0 to 1) and the
+  // bounds when together and when apart.
+  let explosion: {
+    object: THREE.Object3D;
+    apart: THREE.Box3;
+    set: (k: number) => void;
+    assemble?: { seconds: number; set: (seconds: number) => void };
+  } | null = null;
+  // Seconds into putting itself together after loading; null when that is over.
+  let assembleAt: number | null = null;
+  let explodeAt = 0;
+  let explodeShown = false;
+  const closedBox = new THREE.Box3();
+  const apartBox = new THREE.Box3();
   let fitFactor = 1;
   let loadedSrc: string | null = null;
   let loadToken = 0;
@@ -1085,6 +1114,7 @@ export function createDitheredObject(
   const draco = new DRACOLoader();
   draco.setDecoderPath(config.dracoDecoderPath);
   loader.setDRACOLoader(draco);
+  loader.setMeshoptDecoder(MeshoptDecoder);
 
   function applyRoughness() {
     if (!model) return;
@@ -1130,6 +1160,9 @@ export function createDitheredObject(
     const position = floatGroup.position.clone();
     floatGroup.rotation.set(0, 0, 0);
     floatGroup.position.set(config.xOffset, MODEL_LIFT + config.yOffset, 0);
+    // Measured from the first viewpoint, so that fitting again does not undo a zoom.
+    const eye = camera.position.clone();
+    placeCamera();
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld(true);
     let factor = 1;
@@ -1154,6 +1187,8 @@ export function createDitheredObject(
     applyFit();
     floatGroup.rotation.copy(rotation);
     floatGroup.position.copy(position);
+    camera.position.copy(eye);
+    camera.lookAt(0, 0, 0);
   }
 
   function clearModel() {
@@ -1165,8 +1200,12 @@ export function createDitheredObject(
 
   function adoptModel(object: THREE.Object3D) {
     clearModel();
-    model = object;
-    const bounds = new THREE.Box3().setFromObject(model);
+    const bounds = new THREE.Box3().setFromObject(object);
+    // Works only for a model out of a file, not for a picture made into an object.
+    explosion = object.userData.isAsset ? explodeModel(object, config.explodeAuto) : null;
+    explodeAt = 0;
+    explodeShown = false;
+    model = explosion ? explosion.object : object;
     const size = bounds.getSize(new THREE.Vector3());
     const offset = bounds.getCenter(new THREE.Vector3());
     modelMaxDim = Math.max(size.x, size.y, size.z, 1e-4);
@@ -1179,8 +1218,50 @@ export function createDitheredObject(
     }
     model.position.sub(offset);
     modelBox = bounds.clone().translate(offset.clone().negate());
+    closedBox.copy(modelBox);
+    if (explosion) apartBox.copy(explosion.apart).translate(offset.clone().negate());
     applyRoughness();
     fitGroup.add(model);
+    // A model with parts starts apart and puts itself together; until it has, it cannot be
+    // taken apart (so the button for that comes afterwards).
+    assembleAt = explosion?.assemble && !reducedMotion ? -ASSEMBLE_HOLD : null;
+    if (assembleAt !== null) {
+      modelBox.copy(apartBox);
+    } else {
+      explosion?.assemble?.set(explosion.assemble.seconds);
+    }
+    fitToView();
+    config.onExplodable?.(Boolean(explosion) && assembleAt === null);
+  }
+
+  function stepAssembly(delta: number) {
+    if (assembleAt === null || !explosion?.assemble) return;
+    const { seconds, set } = explosion.assemble;
+    assembleAt = reducedMotion ? seconds : assembleAt + delta;
+    set(Math.max(assembleAt, 0));
+    // The size follows here too.
+    const t = Math.min(Math.max(assembleAt / seconds, 0), 1);
+    const eased = t * t * (3 - 2 * t);
+    modelBox.min.lerpVectors(apartBox.min, closedBox.min, eased);
+    modelBox.max.lerpVectors(apartBox.max, closedBox.max, eased);
+    fitToView();
+    if (assembleAt >= seconds) {
+      assembleAt = null;
+      config.onExplodable?.(true);
+    }
+  }
+
+  // One step towards apart or together; the size follows, so that it all stays in view.
+  function stepExplosion(delta: number) {
+    if (!explosion) return;
+    const goal = config.exploded ? 1 : 0;
+    if (explodeAt === goal) return;
+    const step = reducedMotion ? 1 : delta / EXPLODE_SECONDS;
+    explodeAt = goal > explodeAt ? Math.min(goal, explodeAt + step) : Math.max(goal, explodeAt - step);
+    const eased = explodeAt * explodeAt * (3 - 2 * explodeAt);
+    explosion.set(eased);
+    modelBox.min.lerpVectors(closedBox.min, apartBox.min, eased);
+    modelBox.max.lerpVectors(closedBox.max, apartBox.max, eased);
     fitToView();
   }
 
@@ -1211,6 +1292,7 @@ export function createDitheredObject(
           disposeObject(gltf.scene);
           return;
         }
+        gltf.scene.userData.isAsset = true;
         adoptModel(gltf.scene);
       } else {
         const blob = new Blob([buffer], {
@@ -1381,16 +1463,19 @@ export function createDitheredObject(
   const resetTo = new THREE.Spherical();
   let resetFrom: THREE.Spherical | null = null;
   let resetStart = 0;
-  function resetView() {
-    const elevation =
-      config.cameraElevation === "auto" ? autoElevation : config.cameraElevation;
-    const home = cameraDirection(elevation, config.cameraAzimuth)
-      .clone()
-      .multiplyScalar(config.cameraDistance);
+  function glideTo(elevation: number, azimuth: number | null) {
     const from = new THREE.Spherical().setFromVector3(
       camera.position.clone().sub(controls.target),
     );
+    const home = cameraDirection(elevation, azimuth ?? config.cameraAzimuth)
+      .clone()
+      .multiplyScalar(config.cameraDistance);
     resetTo.setFromVector3(home);
+    // Without an azimuth the camera stays at its side and distance; only its height changes.
+    if (azimuth === null) {
+      resetTo.theta = from.theta;
+      resetTo.radius = from.radius;
+    }
     // Take the shorter way round.
     let turn = resetTo.theta - from.theta;
     turn = ((((turn + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
@@ -1405,6 +1490,16 @@ export function createDitheredObject(
     resetStart = performance.now();
     controls.enableDamping = false;
     startLoop();
+  }
+
+  function homeElevation() {
+    const elevation =
+      config.cameraElevation === "auto" ? autoElevation : config.cameraElevation;
+    return config.exploded && explosion ? Math.min(elevation, EXPLODE_ELEVATION) : elevation;
+  }
+
+  function resetView() {
+    glideTo(homeElevation(), config.cameraAzimuth);
   }
 
   function tick(time: number) {
@@ -1437,6 +1532,12 @@ export function createDitheredObject(
       }
     }
     controls.update();
+    if (explosion && explodeShown !== config.exploded) {
+      explodeShown = config.exploded;
+      glideTo(homeElevation(), null);
+    }
+    stepAssembly(delta);
+    stepExplosion(delta);
 
     if (!reducedMotion) {
       elapsed += delta * config.floatSpeed;

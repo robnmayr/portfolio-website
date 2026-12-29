@@ -208,6 +208,51 @@
   outline-offset: 2px;
 }
 
+/* Take apart / assemble, at the bottom on the right: the same look as the reset button. */
+.explode {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--color-text) 10%, transparent);
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.explode:hover,
+.explode[aria-pressed='true'] {
+  background-color: color-mix(in srgb, var(--color-text) 16%, transparent);
+  color: var(--color-text);
+}
+
+.explode:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Where the model's container is narrow, the icon alone. */
+@media (max-width: 1100px) {
+  .explodeText {
+    display: none;
+  }
+}
+
 /* The dither switch, at the bottom in the middle of the model container. */
 .look {
   position: absolute;

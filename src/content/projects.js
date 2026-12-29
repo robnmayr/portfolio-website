@@ -92,6 +92,9 @@ function build(language) {
         const entry = typeof item === 'string' ? { file: item } : item
         return {
           src: picture(entry.file),
+          // A video plays by itself, silent and in a loop; `poster` stands in while it loads.
+          video: /\.(mp4|webm)$/i.test(entry.file ?? ''),
+          poster: picture(entry.poster),
           size: entry.size ?? 'small',
           alt: asList(lang.gallery)[index] ?? '',
         }
@@ -145,7 +148,12 @@ function build(language) {
         coverLight: picture(shared.coverLight),
         coverAlt: lang.coverAlt ?? '',
         gallery,
+        // A short looping video that shows the project (the preview on the stage).
+        video: picture(shared.video),
         model: picture(shared.model),
+        // `explode: auto` in project.md: take the model apart body by body (without it only
+        // models whose parts are named and grouped can be taken apart).
+        explodeAuto: shared.explode === 'auto',
         // How the 3D model is first seen: `elevation` (degrees above the horizon, or `auto`)
         // and `azimuth` (degrees around the model; 0 = from the front).
         modelView: {

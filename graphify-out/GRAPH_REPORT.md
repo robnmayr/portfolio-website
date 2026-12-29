@@ -1,23 +1,23 @@
-# Graph Report - portfolio-website  (2026-11-23)
+# Graph Report - portfolio-website  (2026-12-29)
 
 ## Corpus Check
-- 101 files · ~61,092 words
+- 113 files · ~65,288 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 30 file(s) not represented in the graph (top: .css 21, (none) 8, .glb 1)
+- Unclassified: 32 file(s) not represented in the graph (top: .css 23, (none) 8, .glb 1)
 
 ## Summary
-- 666 nodes · 1190 edges · 61 communities (40 shown, 21 thin omitted)
+- 729 nodes · 1381 edges · 63 communities (42 shown, 21 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fbfbc3ae`
+- Built from commit: `898927cf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- react
-- three
+- ProjectStage.jsx
+- ModelStage.jsx
 - useLanguage
 - steps
 - Docs & Deployment
@@ -29,7 +29,7 @@
 - portfolio-website
 - CLAUDE.md
 - Content
-- d3-shape
+- react
 - example-1/de.md
 - example-1/en.md
 - example-2/de.md
@@ -49,28 +49,30 @@
 - chart-context.tsx
 - scripts
 - polar-root.tsx
+- projects.js
 - dither-paint.ts
 - polar-context.tsx
 - radar-canvas.tsx
-- Hero.jsx
+- lenis
+- tailwind-merge
 - example-6/de.md
 - example-6/en.md
-- ProjectRadar.jsx
 - package.json
 - example-7/de.md
 - example-7/en.md
+- ProjectRadar.jsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 39 edges
-2. `useLanguage()` - 31 edges
-3. `createDitheredObject()` - 22 edges
-4. `usePrefersReducedMotion()` - 17 edges
+1. `react` - 46 edges
+2. `useLanguage()` - 37 edges
+3. `createDitheredObject()` - 27 edges
+4. `usePrefersReducedMotion()` - 23 edges
 5. `OrbitPortrait()` - 16 edges
-6. `Hero()` - 14 edges
-7. `ProjectDialog()` - 12 edges
-8. `ProjectStack()` - 12 edges
-9. `RadarCanvas()` - 12 edges
-10. `gsap` - 11 edges
+6. `gsap` - 14 edges
+7. `Hero()` - 14 edges
+8. `ProjectStage()` - 14 edges
+9. `ProjectStack()` - 13 edges
+10. `ProjectDialog()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Deploy to GitHub Pages Workflow` --shares_data_with--> `Vite`  [INFERRED]
@@ -90,15 +92,19 @@
 ## Hyperedges (group relationships)
 - **GitHub Pages Deployment Pipeline** — github_workflows_deploy_deploy_workflow, readme_github_pages, readme_overview, public_404_not_found_page [INFERRED 0.75]
 
-## Communities (61 total, 21 thin omitted)
+## Communities (63 total, 21 thin omitted)
 
-### Community 0 - "react"
-Cohesion: 0.08
-Nodes (34): react, CELLS, glow(), modulo(), opacityAt(), PERIMETER, smoothstep(), TwinPerimeter() (+26 more)
+### Community 0 - "ProjectStage.jsx"
+Cohesion: 0.05
+Nodes (54): ClassNames, COMPONENT_DEFAULTS, CursorLayer(), __OriginkitBase_UserCursor(), __originkitPresetProps, Props, useIsStaticRenderer(), UserCursor() (+46 more)
+
+### Community 1 - "ModelStage.jsx"
+Cohesion: 0.30
+Nodes (12): three, assembly(), byBodies(), byParts(), explodeModel(), namedParts(), ease(), fitDistance() (+4 more)
 
 ### Community 2 - "useLanguage"
-Cohesion: 0.05
-Nodes (46): App(), AppShell(), Footer(), Header(), handleLogoClick(), LanguageToggle(), ProjectContent(), ProjectRadar (+38 more)
+Cohesion: 0.07
+Nodes (39): App(), AppShell(), Footer(), Header(), handleLogoClick(), canvasPadStyle, handStyle(), Hero() (+31 more)
 
 ### Community 3 - "steps"
 Cohesion: 0.07
@@ -109,8 +115,8 @@ Cohesion: 0.22
 Nodes (11): Deploy to GitHub Pages Workflow, index.html App Shell, 404 Not Found Page, CSS Modules, Design Tokens File (src/styles/tokens.css), GitHub Pages Deployment, GSAP (animation library), Lenis (smooth scroll library) (+3 more)
 
 ### Community 5 - "OrbitPortrait.jsx"
-Cohesion: 0.06
-Nodes (56): gsap, About(), clamp01(), clamp01(), FlyingHeading(), alphaMask(), axis, BAYER (+48 more)
+Cohesion: 0.07
+Nodes (49): gsap, About(), clamp01(), clamp01(), FlyingHeading(), alphaMask(), axis, BAYER (+41 more)
 
 ### Community 6 - "dither-reveal.tsx"
 Cohesion: 0.15
@@ -118,15 +124,15 @@ Nodes (12): clamp(), DEFAULTS, DITHER_INDEX, DitherMotion, DitherPointer, Dither
 
 ### Community 7 - "DitheredObject.tsx"
 Cohesion: 0.07
-Nodes (52): AssetKind, buildShapes(), CAMERA_DIR, cameraDirection(), canvasDimensionLimits, createCanvasResizeObserver(), createDitheredObject(), adoptModel() (+44 more)
+Nodes (56): AssetKind, buildShapes(), CAMERA_DIR, cameraDirection(), canvasDimensionLimits, createCanvasResizeObserver(), createDitheredObject(), adoptModel() (+48 more)
 
 ### Community 8 - "palette.ts"
-Cohesion: 0.20
-Nodes (11): CommonChart, TooltipItem, useCommonChart(), DitherColor, PALETTE, Rgb, rgb(), Seed (+3 more)
+Cohesion: 0.21
+Nodes (9): CommonChart, TooltipItem, useCommonChart(), DitherColor, PALETTE, Rgb, Seed, TooltipVariant (+1 more)
 
 ### Community 9 - "pixel-led-display.tsx"
-Cohesion: 0.14
-Nodes (18): buildColumns(), Direction, DotShape, EXTRA, flickerNoise(), FlickerOptions, FOLD, FONT (+10 more)
+Cohesion: 0.09
+Nodes (27): LedName(), pitchForViewport(), toRgb(), StrokeName(), toRgb(), buildColumns(), Direction, DotShape (+19 more)
 
 ### Community 10 - "portfolio-website"
 Cohesion: 0.40
@@ -135,6 +141,10 @@ Nodes (4): Build, Local development, portfolio-website, Stack
 ### Community 12 - "Content"
 Cohesion: 0.50
 Nodes (3): Common edits, Content, How a file is built
+
+### Community 13 - "react"
+Cohesion: 0.08
+Nodes (27): react, CELLS, glow(), modulo(), opacityAt(), PERIMETER, smoothstep(), TwinPerimeter() (+19 more)
 
 ### Community 21 - "example-1/de.md"
 Cohesion: 0.33
@@ -197,12 +207,12 @@ Cohesion: 0.17
 Nodes (11): devDependencies, oxlint@^1.81.0, @types/react@^19.2.18, @types/react-dom@^19.2.7, vite@^8.3.0, @vitejs/plugin-react@^6.1.1, oxlint, @types/react (+3 more)
 
 ### Community 44 - "dependencies"
-Cohesion: 0.12
-Nodes (16): dependencies, clsx@^2.1.1, d3-scale@^4.0.3, framer-motion@^14.9.0, gsap@^3.15.0, @heroicons/react@^2.2.0, js-yaml@^5.5.0, motion@^13.4.0 (+8 more)
+Cohesion: 0.13
+Nodes (15): dependencies, clsx@^2.1.1, d3-scale@^4.0.3, framer-motion@^14.9.0, gsap@^3.15.0, @heroicons/react@^2.2.0, js-yaml@^5.5.0, ogl@^1.0.11 (+7 more)
 
 ### Community 45 - "chart-context.tsx"
-Cohesion: 0.16
-Nodes (18): d3-scale, ChartContext, ChartContextValue, ROOT_OF, Row, SeriesKind, SeriesSpec, StrokeVariant (+10 more)
+Cohesion: 0.13
+Nodes (20): d3-scale, ChartContext, ChartContextValue, ChartType, ROOT_OF, Row, SeriesKind, SeriesSpec (+12 more)
 
 ### Community 46 - "scripts"
 Cohesion: 0.40
@@ -212,21 +222,21 @@ Nodes (5): scripts, build, dev, lint, preview
 Cohesion: 0.18
 Nodes (15): ChartConfig, Margins, CommonChartContext, BloomInput, axisAtAngle(), PolarChartContext, DEFAULT_POLAR_MARGINS, layerOf() (+7 more)
 
+### Community 48 - "projects.js"
+Cohesion: 0.17
+Nodes (16): buildLanguage(), dictionary, files, LANGUAGES, parse(), asList(), assets, build() (+8 more)
+
 ### Community 49 - "dither-paint.ts"
 Cohesion: 0.12
-Nodes (14): BAYER, BloomBlend, BloomConfig, BloomLevel, BloomStyle, BORDER_ALPHA, CELL, clamp01() (+6 more)
+Nodes (15): BAYER, BloomBlend, BloomConfig, BloomLevel, BloomStyle, BORDER_ALPHA, CELL, clamp01() (+7 more)
 
 ### Community 50 - "polar-context.tsx"
-Cohesion: 0.20
-Nodes (12): ChartType, useRevision(), seedOfColor(), PolarChartContextValue, ROOT_OF, Row, usePolarController(), PieSlice (+4 more)
+Cohesion: 0.25
+Nodes (10): useRevision(), seedOfColor(), PolarChartContextValue, ROOT_OF, Row, usePolarController(), PieSlice, pieSlices() (+2 more)
 
 ### Community 51 - "radar-canvas.tsx"
 Cohesion: 0.31
 Nodes (12): backingSize(), bloomLayerStyle(), easeInOutCubic(), prefersReducedMotion(), usePolarChart(), distToPolygonEdge(), pointInPolygon(), polarX() (+4 more)
-
-### Community 53 - "Hero.jsx"
-Cohesion: 0.11
-Nodes (25): canvasPadStyle, handStyle(), Hero(), HUMAN_HAND, ROBOT_HAND, LedName(), pitchForViewport(), toRgb() (+17 more)
 
 ### Community 55 - "example-6/de.md"
 Cohesion: 0.33
@@ -236,13 +246,9 @@ Nodes (5): Ergebnis, Gelernt, Problem, Rückschläge, Vorgehen
 Cohesion: 0.33
 Nodes (5): Approach, Learnt, Problem, Result, Setbacks
 
-### Community 58 - "ProjectRadar.jsx"
-Cohesion: 0.33
-Nodes (6): AreaVariant, usePolarPart(), RadarChart(), Radar(), RadarProps, ProjectRadar()
-
-### Community 60 - "package.json"
+### Community 59 - "package.json"
 Cohesion: 0.18
-Nodes (10): @base-ui/react@^1.9.0, lenis@^1.3.26, ogl@^1.0.11, name, private, type, version, @base-ui/react (+2 more)
+Nodes (10): @base-ui/react@^1.9.0, d3-shape@^3.2.1, motion@^13.4.0, name, private, type, version, @base-ui/react (+2 more)
 
 ### Community 61 - "example-7/de.md"
 Cohesion: 0.33
@@ -252,25 +258,29 @@ Nodes (5): Ergebnis, Gelernt, Problem, Rückschläge, Vorgehen
 Cohesion: 0.33
 Nodes (5): Approach, Learnt, Problem, Result, Setbacks
 
+### Community 65 - "ProjectRadar.jsx"
+Cohesion: 0.36
+Nodes (7): AreaVariant, usePolarPart(), RadarChart(), Radar(), RadarProps, Tooltip(), ProjectRadar()
+
 ## Knowledge Gaps
 - **5 isolated node(s):** `404 Not Found Page`, `CSS Modules`, `Design Tokens File (src/styles/tokens.css)`, `GSAP (animation library)`, `Lenis (smooth scroll library)`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 285 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 287 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `useLanguage`, `OrbitPortrait.jsx`, `dither-reveal.tsx`, `DitheredObject.tsx`, `palette.ts`, `pixel-led-display.tsx`, `main.jsx`, `dependencies`, `chart-context.tsx`, `polar-root.tsx`, `polar-context.tsx`, `radar-canvas.tsx`, `Hero.jsx`, `ProjectRadar.jsx`, `package.json`?**
-  _High betweenness centrality (0.347) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `ProjectStage.jsx`, `ProjectRadar.jsx`, `useLanguage`, `ModelStage.jsx`, `OrbitPortrait.jsx`, `dither-reveal.tsx`, `DitheredObject.tsx`, `palette.ts`, `pixel-led-display.tsx`, `main.jsx`, `dependencies`, `chart-context.tsx`, `polar-root.tsx`, `polar-context.tsx`, `radar-canvas.tsx`, `package.json`?**
+  _High betweenness centrality (0.363) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `createDitheredObject()` (e.g. with `resetView()` and `resize()`) actually correct?**
   _`createDitheredObject()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `404 Not Found Page`, `CSS Modules`, `Design Tokens File (src/styles/tokens.css)` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `react` be split into smaller, more focused modules?**
-  _Cohesion score 0.0782312925170068 - nodes in this community are weakly interconnected._
-- **Why does `useLanguage()` connect `useLanguage` to `react`, `ProjectRadar.jsx`, `Hero.jsx`, `OrbitPortrait.jsx`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Should `ProjectStage.jsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.053923541247484906 - nodes in this community are weakly interconnected._
+- **Why does `createDitheredObject()` connect `DitheredObject.tsx` to `ModelStage.jsx`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `useLanguage` be split into smaller, more focused modules?**
-  _Cohesion score 0.05154320987654321 - nodes in this community are weakly interconnected._
-- **Should `steps` be split into smaller, more focused modules?**
-  _Cohesion score 0.06653225806451613 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06778846153846153 - nodes in this community are weakly interconnected._
+- **Why does `useLanguage()` connect `useLanguage` to `ProjectStage.jsx`, `ProjectRadar.jsx`, `react`, `OrbitPortrait.jsx`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._

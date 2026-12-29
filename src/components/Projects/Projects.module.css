@@ -27,6 +27,29 @@
   gap: var(--space-4);
 }
 
+/* The heading that is also the filter: as large as the About heading. */
+.titleHeader {
+  flex: none;
+  /* From the left edge of the window below to the right edge of the page: the title only
+     takes a second line when it really does not fit, however small the window is. */
+  width: calc(50% + 50vw - var(--page-gutter));
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, min(2rem + 2.6vw, 7.5vh), 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 700px) {
+  .title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+}
+
 .heading {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 3.5rem);
@@ -41,9 +64,35 @@
   color: color-mix(in srgb, var(--color-text) 85%, transparent);
 }
 
+/* On the stage the shown project's title is the large one; the section's heading stands
+   back. */
+.compact .heading {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+/* On the stage nothing but the heading stands above the window. */
+.compact .intro {
+  display: none;
+}
+
 @media (max-width: 700px) {
-  .header {
+  .header:not(.compact) {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* On a narrow screen the heading and the filter stay on one line, so the filter is only as
+   wide as it has to be. */
+@media (max-width: 700px) {
+  .header.compact {
+    align-items: center;
+  }
+
+  .header.compact button {
+    min-width: 0;
+    gap: var(--space-2);
+    padding: 0.6rem 0.9rem 0.6rem 1.1rem;
+    font-size: 0.7rem;
   }
 }

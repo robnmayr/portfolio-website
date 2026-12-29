@@ -82,6 +82,7 @@ const ScrollReveal = ({
   mode = 'scrub',
   duration = 0.8,
   highlightColor = '',
+  suffix = null,
   containerClassName = '',
   textClassName = '',
   rotationEnd = 'bottom bottom',
@@ -101,7 +102,10 @@ const ScrollReveal = ({
 
   const splitText = useMemo(() => {
     if (text === null) return null;
-    return text.split(/(\s+)/).map((word, index) =>
+    // `suffix` (an icon, say) stays on the line of the last word and rises with it.
+    const words = text.split(/(\s+)/);
+    const lastWord = words.findLastIndex(word => word.trim() !== '');
+    return words.map((word, index) =>
       word.trim() === '' ? (
         word
       ) : (
@@ -115,10 +119,11 @@ const ScrollReveal = ({
           ) : (
             <span className="scroll-reveal-piece">{word}</span>
           )}
+          {suffix && index === lastWord && <span className="scroll-reveal-piece">{suffix}</span>}
         </span>
       )
     );
-  }, [text, splitBy]);
+  }, [text, splitBy, suffix]);
 
   const [mounted, setMounted] = useState(false);
 

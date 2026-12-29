@@ -2,16 +2,21 @@
 # Sample text for the project window. Replace everything in this file with your own.
 title: Example project one
 summary: A compact wireless keyboard, designed and built from the first sketch to the last key cap.
-coverAlt: Line drawing of a compact keyboard seen from above at an angle
+coverAlt: Render of the keyboard with black keycaps, a silver knob and orange light
 links:
   github: Code on GitHub
   demo: Live demo
 gallery:
-  - The finished keyboard from above
-  - The circuit board before assembly
-  - A close-up of the key switches
-  - The enclosure as a first sketch
-  - A rendering of the key cap set
+  - "Typing on the finished keyboard, orange light under the case"
+  - "Render on a light background"
+  - "Render on a dark background with orange light"
+  - "The layers: keycaps, switches, circuit board and case parts"
+  - "The knob up close"
+  - "The keycaps up close"
+  - "The finished keyboard on the desk"
+  - "Render on the desk with mouse and monitors"
+  - "Render in front of the two monitor arms"
+  - "Render of the whole workspace"
 ---
 
 A keyboard for people who write and code all day: small, quiet and with exactly as many keys as are needed. (Sample text.)

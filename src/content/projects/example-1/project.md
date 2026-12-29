@@ -8,8 +8,7 @@ year: 2025
 cover: cover.webp
 card:
   coverFit: cover
-  coverPosition: bottom      # these pictures have the keyboard at their lower edge: keep that in view          # the picture fills its part of the card (cropped); without it it is shown whole
-  background: "#ffffff"       # the plain background of cover.webp (it is flipped in the dark theme)
+  coverPosition: center
 links:
   - type: github
     url: https://github.com/
@@ -30,15 +29,27 @@ tools:
   - name: Arduino
     url: https://www.arduino.cc/
 gallery:
-  - file: gallery-1.svg
-    size: wide
-  - file: gallery-4.svg
-    size: tall
-  - file: gallery-2.svg
+  - file: typing.mp4
+    size: large
+    poster: typing-poster.webp
+  - file: render-white.webp
     size: small
-  - file: gallery-3.svg
+  - file: render-dark.webp
     size: small
-  - file: gallery-5.svg
-    size: wide
+  - file: render-layers.webp
+    size: large
+  - file: render-knob.webp
+    size: small
+  - file: render-keys.webp
+    size: small
+  - file: photo-desk.webp
+    size: large
+  - file: render-desk.webp
+    size: small
+  - file: render-room-close.webp
+    size: small
+  - file: render-room.webp
+    size: large
 model: model.glb
+video: reveal.mp4          # the Blender reveal of the keyboard (assets/blender/build-video.sh)
 ---

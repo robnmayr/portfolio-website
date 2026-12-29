@@ -9,7 +9,10 @@ import styles from './ProjectFilter.module.css'
 // count }` for the two standard entries (`featured`, `all`) and `categories` for the
 // categories; the labels of the standard entries come from `filter` in projects.md. The
 // dropdown itself is Base UI's Select (keyboard operation, screen reader roles).
-export function ProjectFilter({ value, onChange, standard, categories }) {
+// With `title` (a node) the trigger is that node instead of the pill: the section heading as
+// the filter (ProjectTitle.jsx), `titleText` being its words for screen readers; the list then
+// opens under `anchor` (the arrow behind the words) instead of under the whole heading.
+export function ProjectFilter({ value, onChange, standard, categories, title, titleText, anchor }) {
   const { t } = useLanguage()
   const text = t.projects.filter
   const labelOf = (option) => `${option.label} (${option.count})`
@@ -26,15 +29,28 @@ export function ProjectFilter({ value, onChange, standard, categories }) {
 
   return (
     <Select.Root items={items} value={value} onValueChange={(next) => next && onChange(next)}>
-      <Select.Trigger className={styles.trigger} aria-label={text.label}>
-        <Select.Value className={styles.value} />
-        <Select.Icon className={styles.icon}>
-          <span className={styles.chevron} style={{ '--icon': `url("${chevronIcon}")` }} aria-hidden="true" />
-        </Select.Icon>
-      </Select.Trigger>
+      {title ? (
+        <Select.Trigger className={styles.titleTrigger} aria-label={`${titleText}: ${text.label}`}>
+          {title}
+        </Select.Trigger>
+      ) : (
+        <Select.Trigger className={styles.trigger} aria-label={text.label}>
+          <Select.Value className={styles.value} />
+          <Select.Icon className={styles.icon}>
+            <span className={styles.chevron} style={{ '--icon': `url("${chevronIcon}")` }} aria-hidden="true" />
+          </Select.Icon>
+        </Select.Trigger>
+      )}
       <Select.Portal>
-        <Select.Positioner className={styles.positioner} sideOffset={8} align="end" alignItemWithTrigger={false}>
-          <Select.Popup className={styles.popup}>
+        <Select.Positioner
+          className={styles.positioner}
+          anchor={anchor}
+          sideOffset={title ? 12 : 8}
+          align={title ? 'center' : 'end'}
+          collisionPadding={16}
+          alignItemWithTrigger={false}
+        >
+          <Select.Popup className={title ? `${styles.popup} ${styles.titlePopup}` : styles.popup}>
             <Select.List className={styles.list}>
               {standard.map(item)}
               {categories.length > 0 && (

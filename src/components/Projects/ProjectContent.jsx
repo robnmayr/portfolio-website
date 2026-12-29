@@ -1,12 +1,21 @@
-import { lazy, Suspense, useMemo } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { getProjects } from '../../content/projects'
 import { useLanguage } from '../../context/LanguageContext'
 import externalIcon from '../../assets/icons/external-link.svg'
+import { Lightbox } from './Lightbox'
+import { LoopVideo } from './LoopVideo'
 import styles from './ProjectContent.module.css'
 
 // The radar chart brings the dither chart code (and d3) with it, so it is only fetched
 // when a project that has a `radar` is opened.
 const ProjectRadar = lazy(() => import('./ProjectRadar'))
+
+// The picture in a tile comes a little closer under the pointer.
+const zoom = (scale) => (event) => {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  gsap.to(event.currentTarget.firstElementChild, { scale, duration: 0.4, ease: 'power2.out' })
+}
 
 // The right half of a project's window: everything the project folder holds, in one
 // column that scrolls: category and year, title, the short summary and the
@@ -27,6 +36,10 @@ export function ProjectContent({ project }) {
     return result
   }, [language, t])
   const category = t.projects.categories?.[project.category] ?? project.category
+  const gallery = project.gallery.filter((picture) => picture.src)
+  // The picture shown large, or null.
+  const [shown, setShown] = useState(null)
+  const tiles = useRef([])
 
   return (
     <article className={styles.article}>
@@ -90,17 +103,34 @@ export function ProjectContent({ project }) {
         </div>
       )}
 
-      {project.gallery.some((picture) => picture.src) && (
-        <section aria-label={t.projects.gallery}>
+      {gallery.length > 0 && (
+        <section aria-label={t.projects.gallery} className={styles.galleryBox}>
           <ul className={styles.gallery}>
-            {project.gallery
-              .filter((picture) => picture.src)
-              .map((picture) => (
-                <li key={picture.src} className={`${styles.tile} ${styles[picture.size] ?? styles.small}`}>
-                  <img src={picture.src} alt={picture.alt} loading="lazy" draggable={false} />
-                </li>
-              ))}
+            {gallery.map((picture, index) => (
+              <li key={picture.src} className={`${styles.tile} ${styles[picture.size] ?? styles.small}`}>
+                <button
+                  ref={(node) => {
+                    tiles.current[index] = node
+                  }}
+                  type="button"
+                  className={styles.zoom}
+                  aria-label={t.projects.enlarge.replace('{title}', picture.alt)}
+                  onClick={() => setShown(index)}
+                  onPointerEnter={zoom(1.04)}
+                  onPointerLeave={zoom(1)}
+                >
+                  {picture.video ? (
+                    <LoopVideo src={picture.src} poster={picture.poster} />
+                  ) : (
+                    <img src={picture.src} alt="" loading="lazy" draggable={false} />
+                  )}
+                </button>
+              </li>
+            ))}
           </ul>
+          {shown !== null && (
+            <Lightbox items={gallery} index={shown} tiles={tiles} onIndex={setShown} onClose={() => setShown(null)} />
+          )}
         </section>
       )}
 

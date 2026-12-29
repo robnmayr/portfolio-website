@@ -34,7 +34,9 @@ tools:                    # a name, or written out with a logo and a link:
 gallery:
   - file: cover.svg
     size: wide            # small | wide | tall | large
-# model: model.glb        # optional 3D model
+# video: loop.mp4         # optional: a short silent loop (16:10), the preview on the page
+# model: model.glb        # optional 3D model (its named top-level parts can be taken apart)
+# explode: auto           # only for a model without named parts: take it apart body by body
 # modelView:             # optional: how the model is first seen
 #   elevation: 35         # degrees above the horizon; leave out for `auto`
 #   azimuth: 0            # degrees around the model (0 = from the front)
