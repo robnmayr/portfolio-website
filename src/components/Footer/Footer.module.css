@@ -1,22 +1,312 @@
+/* The end of the page: one screen in the page's colors turned around (dark in
+   light mode, light in dark mode), which the page above slides off. */
 .footer {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rule: color-mix(in srgb, var(--color-bg) 22%, transparent);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--color-bg);
+  background-color: var(--color-text);
+  /* The same dot grid as the page's, in the footer's own ink. */
+  background-image: radial-gradient(color-mix(in srgb, var(--color-bg) 14%, transparent) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-attachment: fixed;
+  /* The sections above are not a whole number of pixels high, so scrolling can end
+     a fraction of a pixel short of the footer. Once there, it paints a little
+     further up, over that hairline of the page behind. */
+  box-shadow: 0 calc(var(--end, 1) * -2px) 0 var(--color-text);
+}
+
+/* Its height and corners go to nothing together (--edge), so it arrives at the top
+   of the window as a straight line and is gone. */
+.edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: calc(var(--grid-size) * var(--edge, 0));
+  border-radius: 0 0 calc(var(--grid-size) * var(--edge, 0)) calc(var(--grid-size) * var(--edge, 0));
+  background-color: var(--color-bg);
+  background-image: var(--dot-pattern);
+  background-size: var(--grid-size) var(--grid-size);
+  background-attachment: fixed;
+  box-shadow: 0 var(--space-2) var(--space-5) rgb(0 0 0 / calc(0.3 * var(--edge, 0)));
+}
+
+/* Starts higher up and settles as the footer comes in, so it looks uncovered. */
+.inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: calc(var(--header-height) + var(--space-4)) var(--page-gutter) var(--space-4);
+  transform: translateY(calc((1 - var(--p, 1)) * -45%));
+}
+
+/* In the middle of the room between the header and the bottom line. */
+.top {
+  display: grid;
+  margin-block: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: end;
+}
+
+/* Set and drawn like the name in the hero (Hero.module.css, .strokeLine): the two
+   ends of the page. */
+.headline {
+  font-family: var(--font-name);
+  font-size: clamp(4rem, min(11vw, 17vh), 11rem);
+  font-weight: 700;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+/* Each line keeps its height while its drawing is not there yet. */
+.line {
+  position: relative;
+  display: block;
+  height: 0.86em;
+}
+
+.line :global(.stroke-text) {
+  position: absolute;
+  top: -0.27em;
+  left: -0.1em;
+  width: var(--stroke-text-width);
+}
+
+.note {
+  max-width: 28rem;
+  margin-top: var(--space-4);
+}
+
+/* Links */
+
+.links li {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--rule);
+  opacity: 0;
+  transform: translateY(var(--space-5));
+  transition:
+    opacity 0.5s ease,
+    transform 0.8s var(--ease-out);
+  transition-delay: calc(0.15s + var(--i) * 0.08s);
+}
+
+.links li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  /* Keeps the fill behind the text but in front of the footer. */
+  isolation: isolate;
+  transition: color 0.25s ease;
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out);
+}
+
+a.row:hover,
+a.row:focus-visible {
+  color: #161616;
+}
+
+a.row:hover::before,
+a.row:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-weight: 600;
+}
+
+/* Name, address and icon move as one on hover. */
+.label,
+.handle,
+.icon {
+  transition: transform 0.4s var(--ease-out);
+}
+
+a.row:hover .label,
+a.row:hover .handle,
+a.row:hover .icon,
+a.row:focus-visible .label,
+a.row:focus-visible .handle,
+a.row:focus-visible .icon {
+  transform: translateX(var(--space-2));
+}
+
+.handle {
+  margin-left: auto;
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* An address that is still missing in site.md. */
+.pending {
+  opacity: 0.45;
+}
+
+.pending .handle {
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+}
+
+.copy {
+  flex: none;
+  min-width: 7.5rem;
+  padding: 0 var(--space-3);
+  border-left: 1px solid var(--rule);
+  color: inherit;
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+}
+
+.copy:hover,
+.copy:focus-visible,
+.copied {
+  color: var(--color-accent);
+}
+
+/* Bottom line */
+
+.bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  /* The background runs across the window; the content stays within --content-max. */
-  padding: var(--space-4) max(var(--space-4), calc((100vw - var(--content-max)) / 2 + var(--space-4)));
-  background-color: var(--color-bg-alt);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
 }
 
-.links {
-  display: flex;
-  gap: var(--space-4);
+/* Like the scroll hint in the hero (Hero.module.css, .scrollHint). */
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
 }
 
-.links a:hover,
-.links a:focus-visible,
 .backToTop:hover,
 .backToTop:focus-visible {
   color: var(--color-accent);
+}
+
+.backToTop:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.upArrow {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  background-color: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+  rotate: 180deg;
+}
+
+/* Reveal. Also for someone tabbing in before the footer has scrolled into place. */
+
+.shown .links li,
+.footer:has(:focus-visible) .links li {
+  opacity: 1;
+  transform: none;
+}
+
+.footer:has(:focus-visible) .inner {
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .top {
+    gap: var(--space-4);
+  }
+
+  .headline {
+    font-size: clamp(3.5rem, min(23vw, 10vh), 8rem);
+  }
+
+  .row {
+    padding-block: var(--space-2);
+  }
+
+  /* The address goes under its name, so that neither has to break or be cut. */
+  a.row,
+  .pending {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    row-gap: 0;
+  }
+
+  .handle {
+    grid-column: 1;
+    grid-row: 2;
+    margin-left: 0;
+    font-size: 0.6875rem;
+  }
+
+  .icon {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .copy {
+    min-width: 5.5rem;
+    padding: 0 var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links li {
+    transition-delay: 0s;
+  }
 }

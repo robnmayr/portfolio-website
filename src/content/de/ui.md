@@ -17,10 +17,18 @@ language:
   switchTo: English
 
 footer:
+  # Die große Überschrift, ein Eintrag pro Zeile.
+  headline: [Sag, Hallo]
+  note: Eine Idee, ein Projekt oder eine Frage? Schreib mir.
   backToTop: Nach oben
   linkedin: LinkedIn
   github: GitHub
   email: E-Mail
+  cv: Lebenslauf
+  # Steht bei einer Adresse, die in site.md noch leer ist.
+  soon: folgt
+  copy: kopieren
+  copied: kopiert!
 
 a11y:
   skipToContent: Zum Hauptinhalt springen

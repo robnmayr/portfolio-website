@@ -17,10 +17,18 @@ language:
   switchTo: Deutsch
 
 footer:
+  # The big heading, one entry per line.
+  headline: [Say, hello]
+  note: An idea, a project or a question? Write to me.
   backToTop: Back to top
   linkedin: LinkedIn
   github: GitHub
   email: Email
+  cv: CV
+  # Shown for an address that is still empty in site.md.
+  soon: coming soon
+  copy: copy
+  copied: copied!
 
 a11y:
   skipToContent: Skip to main content

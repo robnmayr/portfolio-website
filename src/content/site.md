@@ -8,6 +8,9 @@ name: Robin Mayer
 # then does not go anywhere yet. For the email, write just the address.
 links:
   github: https://github.com/robnmayr
-  linkedin: ""
+  linkedin: https://www.linkedin.com/in/robin-mayer-b00a64295/
   email: ""
+  # Your CV: put the PDF into the public/ folder and write its file name here,
+  # for example cv.pdf.
+  cv: ""
 ---

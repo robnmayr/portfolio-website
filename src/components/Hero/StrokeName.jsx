@@ -5,6 +5,19 @@ import styles from './Hero.module.css'
 const toRgb = ([r, g, b]) =>
   `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`
 
+// How the outline is drawn and then filled. The footer's heading uses the same.
+export const STROKE_DRAWING = {
+  fontFamily: 'var(--font-name)',
+  fontWeight: 700,
+  letterSpacing: 0,
+  strokeWidth: 2.5,
+  drawDuration: 1.8,
+  fillDelay: 0.1,
+  stagger: 0.08,
+  fillMode: 'wipe',
+  wipeFrom: 'left',
+}
+
 // The name as outlined type that draws itself on: an accent-colored outline is
 // traced letter by letter, then the text color wipes in from the left. Same
 // block, size and line spacing as the classic name (the
@@ -30,16 +43,8 @@ export function StrokeName({ name, accent }) {
             <StrokeText
               text={word}
               fontSize={size}
-              fontFamily="var(--font-name)"
-              fontWeight={700}
-              letterSpacing={0}
               strokeColor={toRgb(accent)}
-              strokeWidth={2.5}
-              drawDuration={1.8}
-              fillDelay={0.1}
-              stagger={0.08}
-              fillMode="wipe"
-              wipeFrom="left"
+              {...STROKE_DRAWING}
             />
           </span>
         ))}
