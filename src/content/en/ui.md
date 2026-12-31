@@ -25,6 +25,8 @@ footer:
   github: GitHub
   email: Email
   cv: CV
+  # In front of the month the CV is from (the month is set in site.md).
+  cvState: As of
   # Shown for an address that is still empty in site.md.
   soon: coming soon
   copy: copy

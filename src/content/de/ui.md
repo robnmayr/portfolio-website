@@ -25,6 +25,8 @@ footer:
   github: GitHub
   email: E-Mail
   cv: Lebenslauf
+  # Steht vor dem Monat, aus dem der Lebenslauf ist (den Monat setzt site.md).
+  cvState: Stand
   # Steht bei einer Adresse, die in site.md noch leer ist.
   soon: folgt
   copy: kopieren

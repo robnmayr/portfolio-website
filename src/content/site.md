@@ -12,5 +12,8 @@ links:
   email: ""
   # Your CV: put the PDF into the public/ folder and write its file name here,
   # for example cv.pdf.
-  cv: ""
+  cv: CV_Robin_Mayer.pdf
+  # The month your CV is from (year-month), shown next to it in the footer. Change
+  # it whenever you replace the PDF.
+  cvDate: "2026-12"
 ---

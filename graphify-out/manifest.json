@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "src/components/Footer/Footer.jsx": {
-    "mtime": 1793809992.7671723,
-    "seen": 1793810060.463082,
-    "ast_hash": "1b578c373b4888a691aa5a4a1db51080",
+    "mtime": 1798737075.0399525,
+    "seen": 1798737077.54989,
+    "ast_hash": "839ff504d8427c9d1a02f41959b59984",
     "semantic_hash": ""
   },
   "src/components/Header/Header.jsx": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "src/components/Hero/StrokeName.jsx": {
-    "mtime": 1793817045.2262175,
-    "seen": 1793817085.070416,
-    "ast_hash": "1a241e89c131c138185c6aec85124cca",
+    "mtime": 1798736397.0886142,
+    "seen": 1798736724.3129542,
+    "ast_hash": "7b800d1aca65a1f859baae71ac4a95fa",
     "semantic_hash": ""
   },
   "src/components/reactbits/StrokeText.jsx": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "src/content/de/ui.md": {
-    "mtime": 1793809974.3591957,
-    "seen": 1793810060.463109,
-    "ast_hash": "407d60571ac4ac0b582307c14f3dbbd1",
+    "mtime": 1798736721.5466342,
+    "seen": 1798736724.3130019,
+    "ast_hash": "cab46c7a6e1d74b3f17d5c6f8abfefff",
     "semantic_hash": ""
   },
   "src/content/en/about.md": {
@@ -378,15 +378,15 @@
     "semantic_hash": ""
   },
   "src/content/en/ui.md": {
-    "mtime": 1793809974.3413274,
-    "seen": 1793810060.463111,
-    "ast_hash": "c4d8c85f67293f68b873d87e50e33228",
+    "mtime": 1798736721.5467162,
+    "seen": 1798736724.313005,
+    "ast_hash": "2ad9d0ea43913e9c5d40766e270594a9",
     "semantic_hash": ""
   },
   "src/content/site.md": {
-    "mtime": 1793809974.3264,
-    "seen": 1793810060.4631119,
-    "ast_hash": "ad55888ebd720978a4b955aa39ca2458",
+    "mtime": 1798736721.5463586,
+    "seen": 1798736724.313023,
+    "ast_hash": "1cb276ff3d10621d2ccc2b2e3f07ec2a",
     "semantic_hash": ""
   },
   "src/components/About/pinned.js": {
@@ -1017,6 +1017,24 @@
     "mtime": 1798542433.9362779,
     "seen": 1798585044.182554,
     "ast_hash": "4bc97a868316e236f3b93940fac9ef40",
+    "semantic_hash": ""
+  },
+  "src/components/Footer/FooterHeadline.jsx": {
+    "mtime": 1798736397.0882618,
+    "seen": 1798736724.312949,
+    "ast_hash": "c69114fc65f49ace50d7dc8404b10c2f",
+    "semantic_hash": ""
+  },
+  "public/CV_Robin_Mayer.pdf": {
+    "mtime": 1798736515.3101099,
+    "seen": 1798736724.313034,
+    "ast_hash": "9f636ecd8759e376f21cece5c91e1929",
+    "semantic_hash": ""
+  },
+  "src/assets/icons/download.svg": {
+    "mtime": 1798736397.0874648,
+    "seen": 1798736724.3130581,
+    "ast_hash": "e88df12600602c4050d7aaaef5169b21",
     "semantic_hash": ""
   },
   "package-lock.json": {

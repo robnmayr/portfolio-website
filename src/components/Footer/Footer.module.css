@@ -52,7 +52,8 @@
 .top {
   display: grid;
   margin-block: auto;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* The list gets the wider half: the addresses in it are long. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   gap: var(--space-6);
   align-items: end;
 }
@@ -87,6 +88,11 @@
 }
 
 /* Links */
+
+/* Its own width decides whether an address fits beside its name (see @container below). */
+.links {
+  container-type: inline-size;
+}
 
 .links li {
   display: flex;
@@ -278,6 +284,14 @@ a.row:focus-visible .icon {
     padding-block: var(--space-2);
   }
 
+  .copy {
+    min-width: 5.5rem;
+    padding: 0 var(--space-2);
+  }
+}
+
+/* Where the list is too narrow for name and address side by side: phones, narrow windows. */
+@container (max-width: 33rem) {
   /* The address goes under its name, so that neither has to break or be cut. */
   a.row,
   .pending {
@@ -291,17 +305,16 @@ a.row:focus-visible .icon {
     grid-column: 1;
     grid-row: 2;
     margin-left: 0;
-    font-size: 0.6875rem;
+    /* Small on phones, a little larger where there is room. */
+    font-size: clamp(0.6875rem, 1.7vw, 0.8125rem);
+    /* Only on the very narrowest screens does an address need a second line. */
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .icon {
     grid-column: 2;
     grid-row: 1 / span 2;
-  }
-
-  .copy {
-    min-width: 5.5rem;
-    padding: 0 var(--space-2);
   }
 }
 

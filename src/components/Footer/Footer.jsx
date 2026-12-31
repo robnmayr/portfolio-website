@@ -15,6 +15,13 @@ const smooth = (value) => value * value * (3 - 2 * value)
 const icon = (url) => ({ '--icon': `url("${url}")` })
 const withoutProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
+// "2026-12" as "Dez. 2026" or "Dec 2026"; empty if there is no usable date.
+function monthAndYear(value, language) {
+  const date = new Date(value ?? '')
+  if (Number.isNaN(date.getTime())) return ''
+  return new Intl.DateTimeFormat(language, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date)
+}
+
 // Follows how much of the footer has scrolled into view and hands that to the CSS
 // as --p (0 to 1: the content settling into place), --edge (0 to 1: how round the
 // lower edge of the page above is, square at both ends) and --end (1 once the
@@ -78,23 +85,23 @@ function CopyButton({ text, labels }) {
 }
 
 export function Footer() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const prefersReducedMotion = usePrefersReducedMotion()
   const footerRef = useRef(null)
   const shown = useFooterReveal(footerRef, prefersReducedMotion)
 
   // The addresses are in src/content/site.md; an empty one is listed but links nowhere yet.
-  const { linkedin, github, email, cv } = site.links
+  const { linkedin, github, email, cv, cvDate } = site.links
+  const cvMonth = monthAndYear(cvDate, language)
   const links = [
     { id: 'email', href: email && `mailto:${email}`, handle: email, copy: email },
-    // LinkedIn addresses end in a long ID and would be cut off, so the name stands for it.
-    { id: 'linkedin', href: linkedin, handle: linkedin && site.name, external: true },
+    { id: 'linkedin', href: linkedin, handle: linkedin && withoutProtocol(linkedin), external: true },
     { id: 'github', href: github, handle: github && withoutProtocol(github), external: true },
     // The CV is a file in public/, which is served under the site's base path.
     {
       id: 'cv',
       href: cv && `${import.meta.env.BASE_URL}${cv}`,
-      handle: cv && 'PDF',
+      handle: cv && (cvMonth ? `${t.footer.cvState} ${cvMonth}` : 'PDF'),
       download: true,
       symbol: downloadIcon,
     },
