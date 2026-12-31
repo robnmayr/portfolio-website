@@ -6,6 +6,8 @@ import { site } from '../../content'
 import arrowIcon from '../../assets/icons/arrow-big-down.svg'
 import linkIcon from '../../assets/icons/external-link.svg'
 import downloadIcon from '../../assets/icons/download.svg'
+import copyIcon from '../../assets/icons/copy.svg'
+import checkIcon from '../../assets/icons/check.svg'
 import { FooterHeadline } from './FooterHeadline'
 import styles from './Footer.module.css'
 
@@ -63,7 +65,9 @@ function useFooterReveal(ref, disabled) {
   return disabled || shown
 }
 
-function CopyButton({ text, labels }) {
+// The email address: a click copies it instead of opening a mail program. On the
+// page it is written with "(at)", the copy has the real "@".
+function CopyRow({ address, label, labels }) {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -72,14 +76,21 @@ function CopyButton({ text, labels }) {
     return () => clearTimeout(timeout)
   }, [copied])
 
+  // Without clipboard access the mail program opens after all.
+  const openMail = () => window.location.assign(`mailto:${address}`)
+
+  function handleClick() {
+    if (!navigator.clipboard) return openMail()
+    return navigator.clipboard.writeText(address).then(() => setCopied(true), openMail)
+  }
+
   return (
-    <button
-      type="button"
-      className={cn(styles.copy, copied && styles.copied)}
-      // Without clipboard access nothing happens; the address stays readable in the link.
-      onClick={() => navigator.clipboard?.writeText(text).then(() => setCopied(true), () => {})}
-    >
-      <span aria-live="polite">{copied ? labels.copied : labels.copy}</span>
+    <button type="button" className={styles.row} title={labels.copy} onClick={handleClick}>
+      <span className={styles.label}>{label}</span>
+      <span className={styles.handle} aria-live="polite">
+        {copied ? labels.copied : address.replace('@', '(at)')}
+      </span>
+      <span className={styles.icon} style={icon(copied ? checkIcon : copyIcon)} aria-hidden="true" />
     </button>
   )
 }
@@ -94,7 +105,7 @@ export function Footer() {
   const { linkedin, github, email, cv, cvDate } = site.links
   const cvMonth = monthAndYear(cvDate, language)
   const links = [
-    { id: 'email', href: email && `mailto:${email}`, handle: email, copy: email },
+    { id: 'email', address: email },
     { id: 'linkedin', href: linkedin, handle: linkedin && withoutProtocol(linkedin), external: true },
     { id: 'github', href: github, handle: github && withoutProtocol(github), external: true },
     // The CV is a file in public/, which is served under the site's base path.
@@ -132,7 +143,9 @@ export function Footer() {
               )
               return (
                 <li key={link.id} style={{ '--i': index }}>
-                  {link.href ? (
+                  {link.address ? (
+                    <CopyRow address={link.address} label={t.footer[link.id]} labels={t.footer} />
+                  ) : link.href ? (
                     <a
                       className={styles.row}
                       href={link.href}
@@ -150,7 +163,6 @@ export function Footer() {
                       {symbol}
                     </span>
                   )}
-                  {link.copy && <CopyButton text={link.copy} labels={t.footer} />}
                 </li>
               )
             })}

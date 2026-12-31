@@ -9,7 +9,7 @@ name: Robin Mayer
 links:
   github: https://github.com/robnmayr
   linkedin: https://www.linkedin.com/in/robin-mayer-b00a64295/
-  email: ""
+  email: contact@robin-mayer.com
   # Your CV: put the PDF into the public/ folder and write its file name here,
   # for example cv.pdf.
   cv: CV_Robin_Mayer.pdf

@@ -1,7 +1,7 @@
 # Graph Report - portfolio-website  (2026-12-31)
 
 ## Corpus Check
-- 114 files · ~66,761 words
+- 114 files · ~66,742 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .css 23, (none) 8, .glb 1)
 

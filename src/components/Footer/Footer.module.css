@@ -118,6 +118,7 @@
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-3);
+  text-align: left;
   /* Keeps the fill behind the text but in front of the footer. */
   isolation: isolate;
   transition: color 0.25s ease;
@@ -134,13 +135,13 @@
   transition: transform 0.4s var(--ease-out);
 }
 
-a.row:hover,
-a.row:focus-visible {
+:is(a, button).row:hover,
+:is(a, button).row:focus-visible {
   color: #161616;
 }
 
-a.row:hover::before,
-a.row:focus-visible::before {
+:is(a, button).row:hover::before,
+:is(a, button).row:focus-visible::before {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -158,12 +159,12 @@ a.row:focus-visible::before {
   transition: transform 0.4s var(--ease-out);
 }
 
-a.row:hover .label,
-a.row:hover .handle,
-a.row:hover .icon,
-a.row:focus-visible .label,
-a.row:focus-visible .handle,
-a.row:focus-visible .icon {
+:is(a, button).row:hover .label,
+:is(a, button).row:hover .handle,
+:is(a, button).row:hover .icon,
+:is(a, button).row:focus-visible .label,
+:is(a, button).row:focus-visible .handle,
+:is(a, button).row:focus-visible .icon {
   transform: translateX(var(--space-2));
 }
 
@@ -192,22 +193,6 @@ a.row:focus-visible .icon {
 .pending .handle {
   font-family: var(--font-accent);
   font-size: 0.6875rem;
-}
-
-.copy {
-  flex: none;
-  min-width: 7.5rem;
-  padding: 0 var(--space-3);
-  border-left: 1px solid var(--rule);
-  color: inherit;
-  font-family: var(--font-accent);
-  font-size: 0.6875rem;
-}
-
-.copy:hover,
-.copy:focus-visible,
-.copied {
-  color: var(--color-accent);
 }
 
 /* Bottom line */
@@ -283,17 +268,12 @@ a.row:focus-visible .icon {
   .row {
     padding-block: var(--space-2);
   }
-
-  .copy {
-    min-width: 5.5rem;
-    padding: 0 var(--space-2);
-  }
 }
 
 /* Where the list is too narrow for name and address side by side: phones, narrow windows. */
 @container (max-width: 33rem) {
   /* The address goes under its name, so that neither has to break or be cut. */
-  a.row,
+  :is(a, button).row,
   .pending {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
