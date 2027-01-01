@@ -7,7 +7,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  /* As high as what is visible right now, bars out or not: nothing comes after the
+     footer, so it can follow them without moving anything else. */
+  min-height: 100dvh;
   overflow: clip;
   color: var(--color-bg);
   background-color: var(--color-text);
@@ -15,10 +17,19 @@
   background-image: radial-gradient(color-mix(in srgb, var(--color-bg) 14%, transparent) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
   background-attachment: fixed;
-  /* The sections above are not a whole number of pixels high, so scrolling can end
-     a fraction of a pixel short of the footer. Once there, it paints a little
-     further up, over that hairline of the page behind. */
-  box-shadow: 0 calc(var(--end, 1) * -2px) 0 var(--color-text);
+  /* Once it fills the window (--end), it paints past its own edges: over the page
+     behind the phone's status bar, into the room behind the browser's bottom bar,
+     and over the hairline left where the sections above are not a whole number of
+     pixels high. */
+  box-shadow:
+    0 calc(var(--end, 0) * -8rem) 0 var(--color-text),
+    0 calc(var(--end, 0) * 8rem) 0 var(--color-text);
+}
+
+/* Phone browsers tint their bottom bar with the page's background color, which
+   nothing else shows (the visible one is on #root). At the end it is the footer's. */
+:global(html[data-page-end] body) {
+  background-color: var(--color-text);
 }
 
 /* Its height and corners go to nothing together (--edge), so it arrives at the top

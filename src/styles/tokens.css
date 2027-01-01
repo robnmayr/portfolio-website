@@ -37,6 +37,16 @@
      (scroll-margin-top on sections) stay in sync with the real header. */
   --header-height: 68px;
 
+  /* A section that is "one screen" tall uses the large viewport height, so on
+     phones it also fills the strip behind the browser's collapsing bars (with svh
+     the next section shows there). What sits at the bottom of such a section keeps
+     --screen-overhang free, to stay above the bars while they are out. On
+     computers they are the window's height and 0. */
+  --screen-height: 100lvh;
+  --screen-overhang: calc(var(--screen-height) - 100svh);
+  /* How far a pinned section reaches up behind the phone's status bar. */
+  --screen-top: 0px;
+
   /* Fonts */
   --font-display: 'Exo 2 Variable', 'Exo 2', sans-serif;
   --font-body: 'Work Sans', sans-serif;
@@ -74,6 +84,18 @@
 @media (max-width: 540px) {
   :root {
     --page-inset: var(--grid-size);
+  }
+}
+
+/* On iPhones even 100lvh ends above the bottom of the screen: Safari keeps
+   drawing the page behind its floating bar and the home indicator. Screen-high
+   sections run on past that. The same goes for the status bar at the top, where
+   Safari blurs the page under it (nothing opaque may be fixed there, or it draws
+   a solid bar instead). Only iOS knows -webkit-touch-callout. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --screen-height: calc(100lvh + 5rem);
+    --screen-top: 4rem;
   }
 }
 

@@ -27,29 +27,31 @@ function monthAndYear(value, language) {
 // Follows how much of the footer has scrolled into view and hands that to the CSS
 // as --p (0 to 1: the content settling into place), --edge (0 to 1: how round the
 // lower edge of the page above is, square at both ends) and --end (1 once the
-// footer fills the window). `shown` starts the reveals and
-// takes them back when the footer has nearly left again. With reduced motion the
-// footer is simply there.
+// footer fills the window; also set on <html> as data-page-end). `shown` starts the
+// reveals and takes them back when the footer has nearly left again. With reduced
+// motion the footer is simply there, and only the end of the page is followed.
 function useFooterReveal(ref, disabled) {
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
     const footer = ref.current
+    const page = document.documentElement
     if (disabled) {
       footer.style.removeProperty('--p')
       footer.style.removeProperty('--edge')
-      footer.style.removeProperty('--end')
-      return undefined
     }
 
     const update = () => {
       const rect = footer.getBoundingClientRect()
       const progress = clamp01((window.innerHeight - rect.top) / Math.min(rect.height, window.innerHeight))
+      const atEnd = progress > 0.99
+      footer.style.setProperty('--end', atEnd ? '1' : '0')
+      page.toggleAttribute('data-page-end', atEnd)
+      if (disabled) return
       // Rounds off in the first 15% of the way, squares again over the last 35%.
       const edge = smooth(clamp01(progress / 0.15)) * smooth(clamp01((1 - progress) / 0.35))
       footer.style.setProperty('--p', progress.toFixed(4))
       footer.style.setProperty('--edge', edge.toFixed(4))
-      footer.style.setProperty('--end', progress > 0.99 ? '1' : '0')
       setShown((current) => (progress > 0.45 ? true : progress < 0.2 ? false : current))
     }
 
@@ -59,6 +61,7 @@ function useFooterReveal(ref, disabled) {
     return () => {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
+      page.removeAttribute('data-page-end')
     }
   }, [ref, disabled])
 

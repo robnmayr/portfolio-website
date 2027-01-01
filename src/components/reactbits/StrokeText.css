@@ -20,4 +20,8 @@
 .stroke-text__stroke,
 .stroke-text__fill {
   user-select: none;
+  /* WebKit otherwise draws SVG text at the screen's pixel density without scaling
+     stroke-dasharray along with it: on 2x and 3x screens the dash is then too
+     short and parts of each letter's outline are never drawn. */
+  text-rendering: geometricPrecision;
 }

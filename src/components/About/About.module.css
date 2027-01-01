@@ -94,17 +94,17 @@
 @media (prefers-reduced-motion: no-preference) {
   .track[data-reveal='expand'] {
     /* The scroll length (in screen heights) comes from portraitConfig.js. */
-    height: calc(100svh * (1 + var(--portrait-scroll, 1.6)));
+    height: calc(var(--screen-height) * (1 + var(--portrait-scroll, 1.6)));
   }
 
   .track[data-reveal='expand'] .stage {
     position: sticky;
-    top: 0;
-    height: 100svh;
+    top: calc(var(--screen-top) * -1);
+    height: calc(var(--screen-height) + var(--screen-top));
     display: flex;
     align-items: center;
     /* The text block must fit the screen's height. */
-    padding-block: calc(var(--grid-size) * 3);
+    padding-block: calc(var(--grid-size) * 3 + var(--screen-top)) calc(var(--grid-size) * 3 + var(--screen-overhang));
   }
 
   .track[data-reveal='expand'] .inner {
@@ -120,13 +120,13 @@
 @media (max-width: 1024px) {
   .stage {
     padding-top: calc(var(--header-height) + var(--space-3));
-    padding-bottom: var(--grid-size);
+    padding-bottom: calc(var(--grid-size) + var(--screen-overhang));
   }
 
   .track[data-reveal='expand'] .stage {
     align-items: flex-start;
-    padding-top: calc(var(--header-height) + var(--space-3));
-    padding-bottom: var(--grid-size);
+    padding-top: calc(var(--header-height) + var(--space-3) + var(--screen-top));
+    padding-bottom: calc(var(--grid-size) + var(--screen-overhang));
   }
 
   .text,
