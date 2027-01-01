@@ -262,6 +262,11 @@
   transform: translateX(-50%);
 }
 
+.autoText {
+  font-family: var(--font-accent);
+  font-size: 0.6875rem;
+}
+
 /* The 3D viewer fills the model container; it fades in once the model has loaded. */
 .modelCanvas {
   overflow: hidden;

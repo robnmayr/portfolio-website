@@ -47,6 +47,24 @@ const MODEL_LOOK = {
   autoRotate: false,
 }
 
+// A computer with a cursor, as opposed to a phone or tablet.
+const HAS_CURSOR = '(hover: hover) and (pointer: fine)'
+
+// How the model is shown: 'auto' (dithered, clean while the cursor is over it; computers
+// only), 'dither' or 'clean'. What the visitor picks is kept for the whole site.
+const LOOK_STORAGE_KEY = 'portfolio-model-look'
+
+function initialLook(hasCursor) {
+  let stored = null
+  try {
+    stored = window.localStorage.getItem(LOOK_STORAGE_KEY)
+  } catch {
+    // Storage can be blocked; then nothing is kept.
+  }
+  if (stored === 'dither' || stored === 'clean' || (stored === 'auto' && hasCursor)) return stored
+  return hasCursor ? 'auto' : 'clean'
+}
+
 // The viewer needs WebGL; without it the model cannot be shown at all.
 function webglAvailable() {
   try {
@@ -87,8 +105,10 @@ export function ProjectDialog({ project, onClose }) {
   const [modelMounted, setModelMounted] = useState(false)
   const [modelLoaded, setModelLoaded] = useState(false)
   const [modelFailed, setModelFailed] = useState(false)
-  // 'dither' or 'clean' (the model as it is, without the dither).
-  const [look, setLook] = useState('dither')
+  // A computer starts with 'auto', a phone or tablet with 'clean' (see initialLook).
+  const [hasCursor] = useState(() => window.matchMedia(HAS_CURSOR).matches)
+  const [look, setLook] = useState(() => initialLook(hasCursor))
+  const [pointedAt, setPointedAt] = useState(false)
   // Whether the model has parts to take apart, and whether it is taken apart.
   const [explodable, setExplodable] = useState(false)
   const [exploded, setExploded] = useState(false)
@@ -188,6 +208,15 @@ export function ProjectDialog({ project, onClose }) {
     }
   }
 
+  const pickLook = (next) => {
+    setLook(next)
+    try {
+      window.localStorage.setItem(LOOK_STORAGE_KEY, next)
+    } catch {
+      // Storage can be blocked; the choice then holds until the window closes.
+    }
+  }
+
   // A click that lands on the dialog itself (not on something in it) and outside
   // its box is a click on the dimmed background.
   const handleClick = (event) => {
@@ -230,7 +259,14 @@ export function ProjectDialog({ project, onClose }) {
         </button>
 
         <div ref={contentRef} className={styles.layout}>
-          <div className={styles.model}>
+          {/* For 'auto': only the model itself counts, not the buttons on it. */}
+          <div
+            className={styles.model}
+            onPointerMove={(event) =>
+              setPointedAt(event.pointerType !== 'touch' && event.target.tagName === 'CANVAS')
+            }
+            onPointerLeave={() => setPointedAt(false)}
+          >
             {/* Shown from the start until the model has loaded (or failed to). */}
             {project.model && !modelLoaded && !modelFailed && (
               <div className={styles.loader}>
@@ -253,7 +289,7 @@ export function ProjectDialog({ project, onClose }) {
                   src={project.model}
                   onLoad={() => setModelLoaded(true)}
                   onError={() => setModelFailed(true)}
-                  dither={look === 'dither'}
+                  dither={look === 'dither' || (look === 'auto' && !pointedAt)}
                   exploded={exploded}
                   explodeAuto={project.explodeAuto}
                   onExplodable={setExplodable}
@@ -274,14 +310,19 @@ export function ProjectDialog({ project, onClose }) {
                 />
               </button>
             )}
-            {/* Dither on or off, at the bottom in the middle. */}
+            {/* Dither automatic, on or off, at the bottom in the middle. */}
             {project.model && modelLoaded && !modelFailed && (
               <ToggleGroupRoot
                 className={styles.look}
                 aria-label={t.projects.viewMode}
                 value={[look]}
-                onValueChange={(next) => next.length && setLook(next[0])}
+                onValueChange={(next) => next.length && pickLook(next[0])}
               >
+                {hasCursor && (
+                  <ToggleGroupItem value="auto" aria-label={t.projects.ditherAuto} title={t.projects.ditherAuto}>
+                    <span className={styles.autoText}>{t.projects.auto}</span>
+                  </ToggleGroupItem>
+                )}
                 <ToggleGroupItem value="dither" aria-label={t.projects.ditherOn} title={t.projects.ditherOn}>
                   <span className={styles.pixelIcon} style={{ '--icon': `url("${ditherIcon}")` }} aria-hidden="true" />
                 </ToggleGroupItem>

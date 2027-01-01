@@ -41,10 +41,13 @@ assemble: Assemble
 # The close button of a project's window (screen reader label).
 close: Close
 
-# The dither switch under the 3D model: its label, and its two buttons.
+# The dither switch under the 3D model: its label, and its buttons.
 viewMode: View mode
 ditherOn: Dither effect
 ditherOff: Clean view
+# The third button, on computers only: its text and what shows when pointing at it.
+auto: Auto
+ditherAuto: "Auto: dithered, fading out under the cursor"
 
 # The button that turns the 3D model back to its first view.
 resetView: Reset the view

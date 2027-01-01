@@ -45,6 +45,9 @@ close: Schließen
 viewMode: Ansicht
 ditherOn: Dither-Effekt
 ditherOff: Saubere Ansicht
+# Der dritte Knopf, nur am Computer: die Aufschrift und was beim Darüberfahren steht.
+auto: Auto
+ditherAuto: "Auto: Dither, der unter dem Cursor ausblendet"
 
 # Der Button, der das 3D-Modell zurück in die erste Ansicht dreht.
 resetView: Ansicht zurücksetzen

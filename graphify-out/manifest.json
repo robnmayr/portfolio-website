@@ -426,15 +426,15 @@
     "semantic_hash": ""
   },
   "src/content/de/projects.md": {
-    "mtime": 1798542488.17447,
-    "seen": 1798542582.343462,
-    "ast_hash": "26fcd77584cf6b37387c462657c90f1c",
+    "mtime": 1798844699.4565508,
+    "seen": 1798844768.8111129,
+    "ast_hash": "34c43b72dcf85dc98cd731744ba4e1d0",
     "semantic_hash": ""
   },
   "src/content/en/projects.md": {
-    "mtime": 1798542488.174531,
-    "seen": 1798542582.3434649,
-    "ast_hash": "95f5bbec53f006ca902c5208e543b616",
+    "mtime": 1798844699.4567375,
+    "seen": 1798844768.811116,
+    "ast_hash": "eeb49a37b82ff201cda1c35bb973dc0c",
     "semantic_hash": ""
   },
   "src/content/projects/README.md": {
@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "src/components/Projects/ProjectDialog.jsx": {
-    "mtime": 1798545628.529642,
-    "seen": 1798545662.982452,
-    "ast_hash": "650528f88f03d146d27b22867fd06712",
+    "mtime": 1798844699.457243,
+    "seen": 1798844768.8110652,
+    "ast_hash": "bb80c6c0d9321ada2a3980a9afce6b83",
     "semantic_hash": ""
   },
   "src/assets/icons/close.svg": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "src/components/canvasui/DitheredObject.tsx": {
-    "mtime": 1798843518.2115781,
-    "seen": 1798843656.433322,
-    "ast_hash": "c73bee90a33d5d90743aa11de35fc820",
+    "mtime": 1798844526.2971106,
+    "seen": 1798844566.797484,
+    "ast_hash": "e2b6915d782bebc815f7a0f071fdf20a",
     "semantic_hash": ""
   },
   "src/components/smoothui/ToggleGroup.jsx": {
@@ -1080,9 +1080,9 @@
     "semantic_hash": ""
   },
   "src/content/projects/toma-to/project.md": {
-    "mtime": 1798842731.7756953,
-    "seen": 1798842734.01163,
-    "ast_hash": "806c103a82e787c8165191c01da06ea7",
+    "mtime": 1798843945.7113488,
+    "seen": 1798844566.797538,
+    "ast_hash": "9dd84c6c5d8f1b06fac0847d0e57ce7e",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {

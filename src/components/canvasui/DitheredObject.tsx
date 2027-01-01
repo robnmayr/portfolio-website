@@ -92,7 +92,7 @@ export interface DitheredObjectOptions {
   levels?: number;
   /** Invert the final colors. */
   invert?: boolean;
-  /** Enable the dither pass. Turn off to see the raw render. */
+  /** Enable the dither pass. Turn off to see the raw render. A change fades from one to the other. */
   dither?: boolean;
   /** Background color behind the object. Empty string keeps the canvas transparent. */
   background?: string;
@@ -282,9 +282,11 @@ bool maskAt(vec2 cellCoord) {
 
 void main() {
   vec2 fragCoord = vUv * uResolution;
-  if (uDither < 0.5) {
-    vec4 raw = texture(tDiffuse, vUv);
-    outColor = vec4(toSrgb(raw.rgb) * raw.a, raw.a);
+  // uDither: 0 = the raw render, 1 = dithered, in between while one fades into the other.
+  vec4 raw = texture(tDiffuse, vUv);
+  vec4 clean = vec4(toSrgb(raw.rgb) * raw.a, raw.a);
+  if (uDither <= 0.0) {
+    outColor = clean;
     return;
   }
   float pixelSize = uGridSize * uPixelSizeRatio;
@@ -307,7 +309,7 @@ void main() {
   }
   if (uInvert > 0.5) color = 1.0 - color;
 
-  outColor = vec4(color * tex.a, tex.a);
+  outColor = mix(clean, vec4(color * tex.a, tex.a), uDither);
 }`;
 
 function diffuse(
@@ -886,6 +888,7 @@ function disposeObject(root: THREE.Object3D) {
 }
 
 const EXPLODE_SECONDS = 1.1;
+const DITHER_FADE_SECONDS = 0.35;
 const ASSEMBLE_HOLD = 0.35; // seconds it floats apart while the canvas fades in
 const EXPLODE_ELEVATION = 24; // degrees: low enough to see between the layers
 
@@ -908,6 +911,9 @@ export function createDitheredObject(
     return null;
   }
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  // How much of the dither shows right now (0..1); follows `config.dither`.
+  let ditherMix = config.dither ? 1 : 0;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(config.fov, 1, 0.1, 200);
@@ -1417,10 +1423,36 @@ export function createDitheredObject(
     postMaterial.uniforms.uGrayscale.value = config.grayscale ? 1 : 0;
     postMaterial.uniforms.uLevels.value = config.levels;
     postMaterial.uniforms.uInvert.value = config.invert ? 1 : 0;
-    postMaterial.uniforms.uDither.value = config.dither ? 1 : 0;
+    postMaterial.uniforms.uDither.value = ditherMix;
     postMaterial.uniforms.uMethod.value = methodIndex();
     applyRoughness();
     fitToView();
+  }
+
+  // Fully dithered, the picture only needs a sample or two per cell; as soon as any of the
+  // raw render shows, it is drawn at full size.
+  function sizeTarget(width: number, height: number, pr: number) {
+    const pixelSize =
+      ditherMix === 1
+        ? Math.max(config.gridSize, 1) * Math.max(config.pixelSizeRatio, 1) * pr
+        : 1;
+    const targetScale = Math.min(1, 2 / pixelSize);
+    target.setSize(
+      Math.max(Math.round(width * pr * targetScale), 1),
+      Math.max(Math.round(height * pr * targetScale), 1),
+    );
+  }
+
+  function stepDither(delta: number) {
+    const goal = config.dither ? 1 : 0;
+    if (ditherMix === goal) return;
+    const wasFull = ditherMix === 1;
+    const step = reducedMotion ? 1 : delta / DITHER_FADE_SECONDS;
+    ditherMix = goal > ditherMix ? Math.min(goal, ditherMix + step) : Math.max(goal, ditherMix - step);
+    postMaterial.uniforms.uDither.value = ditherMix;
+    if (wasFull !== (ditherMix === 1)) {
+      sizeTarget(Math.max(canvas.clientWidth, 1), Math.max(canvas.clientHeight, 1), renderer.getPixelRatio());
+    }
   }
 
   function resize() {
@@ -1429,14 +1461,7 @@ export function createDitheredObject(
     const pr = getCanvasPixelRatio(canvas, renderer.getContext());
     renderer.setPixelRatio(pr);
     renderer.setSize(width, height, false);
-    const pixelSize = config.dither
-      ? Math.max(config.gridSize, 1) * Math.max(config.pixelSizeRatio, 1) * pr
-      : 1;
-    const targetScale = Math.min(1, 2 / pixelSize);
-    target.setSize(
-      Math.max(Math.round(width * pr * targetScale), 1),
-      Math.max(Math.round(height * pr * targetScale), 1),
-    );
+    sizeTarget(width, height, pr);
     postMaterial.uniforms.uResolution.value.set(
       Math.round(width * pr),
       Math.round(height * pr),
@@ -1536,6 +1561,7 @@ export function createDitheredObject(
     }
     stepAssembly(delta);
     stepExplosion(delta);
+    stepDither(delta);
 
     if (!reducedMotion) {
       elapsed += delta * config.floatSpeed;
@@ -1553,7 +1579,7 @@ export function createDitheredObject(
 
     renderer.setRenderTarget(target);
     renderer.render(scene, camera);
-    if (config.dither && config.method === "floyd") updateDiffusion();
+    if (ditherMix > 0 && config.method === "floyd") updateDiffusion();
     renderer.setRenderTarget(null);
     renderer.render(postScene, postCamera);
   }
