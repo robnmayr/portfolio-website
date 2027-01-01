@@ -23,23 +23,15 @@ tools:
   - Arduino
   - Aseprite
 gallery:
-  - file: photo-device.webp
+  - file: render-sleep.webp
     size: large
-  - file: photo-focus.webp
+  - file: render-focus.webp
     size: small
   - file: photo-timer.webp
     size: small
-  - file: photo-inside.webp
+  - file: render-inside.webp
     size: large
-  - file: poster.webp
-    size: tall
-  - file: photo-in-hand.webp
-    size: tall
-  - file: pcb.webp
-    size: small
-  - file: wireframe.webp
-    size: small
-  - file: render.webp
+  - file: render-desk.webp
     size: large
 model: model.glb           # the whole device from Blender: case, electronics, screws and wires
 modelView:

@@ -6,15 +6,11 @@ links:
   github: Projekt auf GitHub
   poster: Poster (PDF)
 gallery:
+  - "Rendering: der schlafende Timer"
+  - "Fokus-Modus mit 15 Minuten Restzeit im ersten von vier Intervallen"
   - "Der fertige Timer, auf dem Display die Einstellung 25 Minuten mal 4"
-  - "Fokus-Modus mit Restzeit und Fortschritt der Intervalle"
-  - "Das Gerät beim Einstellen des Timers"
-  - "Innenleben mit Platine, Drehgeber und Akku"
-  - "Das Poster zum Projekt"
-  - "Der schlafende Timer in der Hand"
-  - "Die eigene Leiterplatte, Version 2"
-  - "Drahtmodell des Gehäuses"
-  - "Rendering des Gehäuses"
+  - "Explosionsdarstellung mit Gehäuse, Drehgeber, Platine und Kabeln"
+  - "Der Timer auf einem Schultisch neben dem Projektposter"
 ---
 
 TOMA-TO ist ein kleiner Fokus-Timer für die Pomodoro-Technik, der beim Lernen ohne Apps, Benachrichtigungen und blinkende Zahlen auskommt. Entstanden ist er zwischen April und Juli 2025 im Kurs „Digital/Physical Prototyping“ meines Masters Human Factors an der Hochschule Furtwangen.

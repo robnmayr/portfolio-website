@@ -6,15 +6,11 @@ links:
   github: Project on GitHub
   poster: Poster (PDF)
 gallery:
+  - "Render: the sleeping timer"
+  - "Focus mode with 15 minutes left in the first of four intervals"
   - "The finished timer, set to 25 minutes times 4"
-  - "Focus mode with the remaining time and the progress through the intervals"
-  - "The device while the timer is being set"
-  - "Inside: circuit board, rotary encoder and battery"
-  - "The project poster"
-  - "The sleeping timer in a hand"
-  - "The custom circuit board, version 2"
-  - "Wireframe of the case"
-  - "Render of the case"
+  - "Exploded view with the case, rotary encoder, circuit board and wires"
+  - "The timer on a school desk next to the project poster"
 ---
 
 TOMA-TO is a small focus timer for the Pomodoro Technique that helps you study without apps, notifications or blinking numbers. I built it between April and July 2025 in the course "Digital/Physical Prototyping" of my Human Factors master's at Furtwangen University.
