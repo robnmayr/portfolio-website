@@ -21,10 +21,180 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Robin Mayer, with a human and a robotic hand reaching toward each other" />
   <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- The theme, before anything is painted (the same rule as in ThemeContext.jsx). -->
+  <script>
+    (function () {
+      var theme
+      try { theme = localStorage.getItem('theme') } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      }
+      document.documentElement.setAttribute('data-theme', theme)
+      document.documentElement.style.colorScheme = theme
+      document.documentElement.classList.add('is-preloading')
+    })()
+  </script>
+
+  <!-- The loading screen. Its styles are here so that it is there before the app is;
+       src/lib/preloader.js counts up and lifts it. Colors and dot grid: tokens.css. -->
+  <style>
+    html.is-preloading {
+      overflow: hidden;
+      scrollbar-gutter: stable;
+    }
+
+    #preloader {
+      --bg: #f6f6f6;
+      --ink: #161616;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2000;
+      height: 100vh;
+      height: 100lvh;
+      touch-action: none;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-radius: 0 0 24px 24px;
+      transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.15s, box-shadow 0.3s ease;
+    }
+
+    [data-theme='dark'] #preloader {
+      --bg: #1a1a1a;
+      --ink: #f2f2f2;
+    }
+
+    /* On iPhones 100lvh ends above the bottom of the screen (see tokens.css). */
+    @supports (-webkit-touch-callout: none) {
+      #preloader {
+        height: calc(100lvh + 5rem);
+      }
+    }
+
+    /* Centered in the part of the screen that the browser's bars never cover. */
+    .preloader-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      height: 100vh;
+      height: 100svh;
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+
+    /* The ten-dot triangle of components/dotmatrix/TwinPerimeter.jsx, in CSS: it keeps
+       turning while the app's script is still being read. */
+    .preloader-dots {
+      position: relative;
+      width: 51.2px;
+      height: 39.8px;
+    }
+
+    .preloader-dots i {
+      position: absolute;
+      width: 9.2px;
+      height: 9.2px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.08;
+      animation: preloader-glow 529ms linear infinite;
+    }
+
+    .preloader-dots .preloader-center {
+      opacity: 0.2;
+      animation: none;
+    }
+
+    @keyframes preloader-glow {
+      0% { opacity: 0.94; }
+      15% { opacity: 0.85; }
+      30% { opacity: 0.63; }
+      45% { opacity: 0.38; }
+      60% { opacity: 0.17; }
+      74%, 99% { opacity: 0.08; }
+      100% { opacity: 0.94; }
+    }
+
+    .preloader-count {
+      min-width: 4ch;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    /* Leaving: the sign goes, then the whole screen is drawn up like a curtain. */
+    #preloader.is-leaving {
+      transform: translate3d(0, -102%, 0);
+      box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+      pointer-events: none;
+    }
+
+    #preloader.is-leaving .preloader-content {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader-dots i {
+        animation: none;
+        opacity: 0.5;
+      }
+
+      #preloader {
+        transition: opacity 0.3s ease;
+      }
+
+      #preloader.is-leaving {
+        transform: none;
+        opacity: 0;
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      #preloader { display: none; }
+    </style>
+  </noscript>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="preloader" role="status" aria-label="Loading" data-lenis-prevent>
+    <div class="preloader-content" aria-hidden="true">
+      <div class="preloader-dots">
+        <i style="left: 21px; top: 0px; animation-delay: 0ms"></i>
+        <i style="left: 14px; top: 10.2px; animation-delay: -412ms"></i>
+        <i style="left: 7px; top: 20.4px; animation-delay: -294ms"></i>
+        <i style="left: 0px; top: 30.6px; animation-delay: -176ms"></i>
+        <i style="left: 14px; top: 30.6px; animation-delay: -59ms"></i>
+        <i style="left: 28px; top: 30.6px; animation-delay: -471ms"></i>
+        <i style="left: 42px; top: 30.6px; animation-delay: -353ms"></i>
+        <i style="left: 35px; top: 20.4px; animation-delay: -235ms"></i>
+        <i style="left: 28px; top: 10.2px; animation-delay: -118ms"></i>
+        <i class="preloader-center" style="left: 21px; top: 20.4px"></i>
+      </div>
+      <div class="preloader-count"><span id="preloader-count">0</span>%</div>
+    </div>
+  </div>
+  <!-- inert: nothing behind the loading screen can be reached; preloader.js lifts it. -->
+  <div id="root" inert></div>
+  <!-- Until the app's script has arrived, the number creeps toward 30. -->
+  <script>
+    (function () {
+      var label = document.getElementById('preloader-count')
+      var value = 0
+      window.preloaderCreep = setInterval(function () {
+        value += (30 - value) * 0.03
+        label.textContent = Math.floor(value)
+      }, 50)
+    })()
+  </script>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

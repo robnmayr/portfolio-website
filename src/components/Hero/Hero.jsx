@@ -11,6 +11,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { scrollToSection } from '../../lib/scrollToSection'
 import { readAccent, readInk } from '../../lib/ditherInk'
 import { drift } from '../../lib/drift'
+import { whenRevealed } from '../../lib/preloader'
 import humanHandImage from '../../assets/images/hero/hand-human-clean.png'
 import robotHandImage from '../../assets/images/hero/hand-robot-clean.png'
 import styles from './Hero.module.css'
@@ -98,11 +99,16 @@ export function Hero() {
   useLayoutEffect(() => {
     if (prefersReducedMotion) return undefined
 
+    let cancelled = false
     const ctx = gsap.context(() => {
       // The two name lines rise out of their masks one after the other, the
       // hands slide in from opposite sides, then the scroll hint fades up. (The
       // intro paragraph has its own reveal in the effect below.)
-      const timeline = gsap.timeline({ defaults: { ease: 'power4.out' } })
+      // It waits, in its starting positions, until the loading screen leaves.
+      const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } })
+      whenRevealed().then(() => {
+        if (!cancelled) timeline.play()
+      })
       if (NAME_DISPLAY === 'led') {
         // The tilted LED band is wiped in along its own axis.
         timeline.from('[data-hero-led]', { clipPath: 'inset(0 100% 0 0)', duration: 1.6 })
@@ -149,12 +155,15 @@ export function Hero() {
       })
     }, rootRef)
 
-    return () => ctx.revert()
+    return () => {
+      cancelled = true
+      ctx.revert()
+    }
   }, [prefersReducedMotion])
 
   // Intro paragraph reveal: split into lines, each line slides up out of its own
   // mask, after the name and hands have started moving. The split waits for the
-  // web font (line breaks depend on it) and the text stays hidden until then, so
+  // loading screen to leave and for the web font (line breaks depend on it) and the text stays hidden until then, so
   // there is no flash of unsplit text. Re-runs when the language changes; only
   // the first run animates.
   useLayoutEffect(() => {
@@ -165,7 +174,7 @@ export function Hero() {
     let cancelled = false
     let ctx
 
-    document.fonts.ready.then(() => {
+    Promise.all([document.fonts.ready, whenRevealed()]).then(() => {
       if (cancelled) return
       ctx = gsap.context(() => {
         SplitText.create(el, {

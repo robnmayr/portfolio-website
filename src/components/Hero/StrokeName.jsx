@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import StrokeText from '@/components/reactbits/StrokeText'
+import { useRevealed } from '../../hooks/useRevealed'
 import styles from './Hero.module.css'
 
 const toRgb = ([r, g, b]) =>
@@ -25,6 +26,8 @@ export const STROKE_DRAWING = {
 // shared); each word is its own StrokeText so the two lines keep that pitch.
 export function StrokeName({ name, accent }) {
   const ref = useRef(null)
+  // It draws itself as soon as it is there, so not before the page can be seen.
+  const revealed = useRevealed()
   // Pixel font size of the name block (from --name-size); StrokeText wants px.
   const [size, setSize] = useState(null)
 
@@ -38,6 +41,7 @@ export function StrokeName({ name, accent }) {
   return (
     <h1 ref={ref} className={styles.name} aria-label={name}>
       {size &&
+        revealed &&
         name.split(' ').map((word) => (
           <span key={word} className={styles.strokeLine} aria-hidden="true">
             <StrokeText
