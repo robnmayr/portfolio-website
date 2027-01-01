@@ -89,6 +89,15 @@
   object-fit: cover;
 }
 
+/* Turns in the middle of the window while the video is on its way. */
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
 /* A transparent picture, framed around its object, with some air to the frame. */
 .frame {
   position: relative;

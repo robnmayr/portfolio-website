@@ -45,4 +45,5 @@ gallery:
     size: small
 model: model.glb
 video: reveal.mp4          # the Blender reveal of the keyboard (assets/blender/build-video.sh)
+videoSmall: reveal-small.mp4  # for phones, 960 x 600; make it anew when reveal.mp4 changes
 ---

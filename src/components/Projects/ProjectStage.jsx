@@ -5,6 +5,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { getLenisInstance } from '../../lib/lenisInstance'
+import { TwinPerimeter } from '../dotmatrix/TwinPerimeter'
 import { STAGE_MEDIA, STAGE_SNAP } from './projectsConfig'
 import { useSubject } from './useSubject'
 import styles from './ProjectStage.module.css'
@@ -87,29 +88,79 @@ function Picture({ project, theme }) {
   )
 }
 
-// A silent loop. It only plays while it is in the window and on screen; its file is fetched
-// when its project is the next one.
-function Video({ project, active, near }) {
+// A silent loop. It only plays while it is in the window and on screen. Its file is fetched
+// when its project is the next one and the window is about a screen away, so that it is
+// usually there by the time it is seen; until then the loading sign of the 3D model turns.
+function Video({ project, theme, active, near }) {
+  const { t } = useLanguage()
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)
+  const [close, setClose] = useState(false)
+  const [ready, setReady] = useState(false)
+  // The video cannot be loaded or may not start by itself (low power mode): the picture.
+  const [failed, setFailed] = useState(false)
+  // Phones get the smaller file, if the project has one.
+  const [src] = useState(() => (window.matchMedia('(max-width: 700px)').matches && project.videoSmall) || project.video)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting))
-    observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
+    if (failed) return undefined
+    const video = ref.current
+    const inView = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting))
+    inView.observe(video)
+    // The window, not the video: a screen that waits below it counts as out of sight.
+    const nearby = new IntersectionObserver(([entry]) => setClose(entry.isIntersecting), { rootMargin: '150% 0px' })
+    nearby.observe(video.closest('[data-model-surface]') ?? video)
+    return () => {
+      inView.disconnect()
+      nearby.disconnect()
+    }
+  }, [failed])
+
+  const fetching = near && (close || seen)
 
   useEffect(() => {
     const video = ref.current
+    // Safari does not take `preload` alone as a reason to fetch.
+    if (video && fetching && video.readyState === 0 && video.networkState !== video.NETWORK_LOADING) video.load()
+  }, [fetching])
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
     if (!active || !seen) {
       video.pause()
       return
     }
     video.muted = true // needed for Safari to let it start by itself
-    video.play().catch(() => {})
+    video.play().catch((error) => {
+      if (error.name === 'NotAllowedError') setFailed(true)
+    })
   }, [active, seen])
 
-  return <video ref={ref} className={styles.video} src={project.video} aria-label={project.coverAlt} muted loop playsInline preload={near && seen ? 'auto' : 'none'} />
+  if (failed) return <Picture project={project} theme={theme} />
+
+  return (
+    <>
+      <video
+        ref={ref}
+        className={styles.video}
+        src={src}
+        aria-label={project.coverAlt}
+        muted
+        loop
+        playsInline
+        preload={fetching ? 'auto' : 'none'}
+        onLoadedData={() => setReady(true)}
+        onPlaying={() => setReady(true)}
+        onError={() => setFailed(true)}
+      />
+      {fetching && !ready && (
+        <span className={styles.loader}>
+          <TwinPerimeter size={48} dotSize={9.2} ariaLabel={t.projects.loading} />
+        </span>
+      )}
+    </>
+  )
 }
 
 // What the window shows of one project.
@@ -135,7 +186,7 @@ function Media({ project, theme, motion, active, near, still }) {
     )
   }
   // Without motion the picture stands in for the video.
-  if (STAGE_MEDIA === 'video' && project.video && !still) return <Video project={project} active={active} near={near} />
+  if (STAGE_MEDIA === 'video' && project.video && !still) return <Video project={project} theme={theme} active={active} near={near} />
   return <Picture project={project} theme={theme} />
 }
 

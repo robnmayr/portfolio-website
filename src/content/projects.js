@@ -150,6 +150,7 @@ function build(language) {
         gallery,
         // A short looping video that shows the project (the preview on the stage).
         video: picture(shared.video),
+        videoSmall: picture(shared.videoSmall), // the same loop for phones
         model: picture(shared.model),
         // `explode: auto` in project.md: take the model apart body by body (without it only
         // models whose parts are named and grouped can be taken apart).

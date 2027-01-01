@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { dictionary, site } from '../content'
+import { dictionary } from '../content'
 
 const LanguageContext = createContext(null)
 const STORAGE_KEY = 'language'
@@ -20,7 +20,6 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', language)
-    document.title = site.name
     window.localStorage.setItem(STORAGE_KEY, language)
   }, [language])
 
