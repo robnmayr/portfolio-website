@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/portfolio-website/',
+  base: '/',
   // The 3D viewer and the radar chart are loaded only when a project that has them is
   // opened. Listing their packages here has the dev server prepare them at start-up; otherwise it finds
   // them at the first opening and reloads the whole page (it does not in the build).
