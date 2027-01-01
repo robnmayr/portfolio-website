@@ -58,16 +58,27 @@
   overflow: hidden;
   border-radius: 1.5rem;
   container-type: size;
-  -webkit-mask-size: 12px 12px;
-  mask-size: 12px 12px;
-  image-rendering: pixelated;
+  /* Opaque, so that it covers the one before: the page's color and dots (a picture with a
+     background of its own brings that one instead). */
+  background-color: var(--color-bg);
+  background-image: var(--dot-pattern);
+  background-size: var(--grid-size) var(--grid-size);
+  background-attachment: fixed;
+}
+
+/* What moves inside a screen while its curtain rises. */
+.reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  image-rendering: auto;
 }
 
 /* A transparent picture, framed around its object, with some air to the frame. */
@@ -84,21 +95,18 @@
   position: absolute;
   max-width: none;
   height: auto;
-  image-rendering: auto;
 }
 
 .picture {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  image-rendering: auto;
 }
 
 .model {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  image-rendering: auto;
 }
 
 .model canvas {

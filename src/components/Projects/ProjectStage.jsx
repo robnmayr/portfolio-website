@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, lazy, Suspense } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, lazy, Suspense } from 'react'
 import UserCursor from '@/components/originkit/ui/usercursor'
 import { useLanguage } from '../../context/LanguageContext'
 import { useTheme } from '../../context/ThemeContext'
@@ -9,10 +9,10 @@ import { useSubject } from './useSubject'
 import styles from './ProjectStage.module.css'
 
 // The projects one at a time, driven by the scroll position: the section stays put (sticky)
-// while you scroll through it. In a framed window each project's looping video (else its
-// picture) dissolves in through the same ordered dither as the rest of the page and gives way
-// to the next one; its title stands below. A label follows the pointer over the window and
-// says that a click opens the details.
+// while you scroll through it. The framed window opens from below, growing a little; in it
+// each project's looping video (else its picture) is drawn up over the one before like a
+// curtain, and its title stands below. A label follows the pointer over the window and says
+// that a click opens the details.
 //
 // Positions are counted in "steps" (one step of scrolling per project): 0 is where the
 // section reaches the top of the screen, project i has the steps from i to i + 1.
@@ -33,7 +33,7 @@ const ramp = (value, from, to) => {
 function stateAt(s, index, count) {
   const first = index === 0
   const last = index === count - 1
-  const arrive = first ? ramp(s, -0.65, -0.15) : ramp(s, index, index + 0.22)
+  const arrive = first ? ramp(s, -0.3, 0.05) : ramp(s, index, index + 0.22)
   const leave = last ? 0 : ramp(s, index + 0.8, index + 1)
   const together = first ? ramp(s, -0.6, 0.05) : ramp(s, index + 0.02, index + 0.45)
   const apart = last ? 0 : ramp(s, index + 0.7, index + 1)
@@ -46,35 +46,12 @@ function stateAt(s, index, count) {
   }
 }
 
-// Tiles of the 4x4 Bayer pattern with 1 to 15 of their 16 cells filled, used as masks: what
-// is under the filled cells shows.
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-const CELL = 3 // css px
-function ditherMasks() {
-  const scale = Math.max(1, Math.round(window.devicePixelRatio || 1))
-  const size = CELL * scale
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = size * 4
-  const context = canvas.getContext('2d')
-  return Array.from({ length: 17 }, (_, level) => {
-    if (!context || level === 0 || level === 16) return 'none'
-    context.clearRect(0, 0, canvas.width, canvas.height)
-    BAYER.forEach((threshold, at) => {
-      if (threshold < level) context.fillRect((at % 4) * size, Math.floor(at / 4) * size, size, size)
-    })
-    return `url(${canvas.toDataURL('image/png')})`
-  })
-}
+// How far the curtain over project `index` has risen at position `s`: 0 = not there yet,
+// 1 = it covers the window. The first one opens the window itself.
+const curtain = (s, index) => (index === 0 ? ramp(s, -0.45, 0.05) : ramp(s, index - 0.2, index + 0.2))
 
-// Shows `share` (0 to 1) of an element's cells.
-function dissolve(node, masks, share) {
-  if (!node) return
-  const level = Math.round(share * 16)
-  if (node.dataset.level === String(level)) return
-  node.dataset.level = String(level)
-  node.style.visibility = level === 0 ? 'hidden' : ''
-  node.style.webkitMaskImage = node.style.maskImage = masks[level]
-}
+// `share` (0 to 1) of an element, from its lower edge up.
+const reveal = (share) => (share >= 1 ? '' : `inset(${((1 - share) * 100).toFixed(2)}% 0 0 0 round 1.5rem)`)
 
 // The picture of a project; a transparent one is framed around what it shows, so that the
 // object is as large as there is room for.
@@ -94,9 +71,9 @@ function Picture({ project, theme }) {
   )
 }
 
-// A silent loop. It only plays while it is the shown project and on screen; its file is not
-// fetched before.
-function Video({ project, active }) {
+// A silent loop. It only plays while it is in the window and on screen; its file is fetched
+// when its project is the next one.
+function Video({ project, active, near }) {
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)
 
@@ -116,11 +93,11 @@ function Video({ project, active }) {
     video.play().catch(() => {})
   }, [active, seen])
 
-  return <video ref={ref} className={styles.video} src={project.video} aria-label={project.coverAlt} muted loop playsInline preload="none" />
+  return <video ref={ref} className={styles.video} src={project.video} aria-label={project.coverAlt} muted loop playsInline preload={near && seen ? 'auto' : 'none'} />
 }
 
 // What the window shows of one project.
-function Media({ project, theme, motion, active, still }) {
+function Media({ project, theme, motion, active, near, still }) {
   const [ready, setReady] = useState(false)
   if (STAGE_MEDIA === 'model' && project.model && !still) {
     return (
@@ -142,7 +119,7 @@ function Media({ project, theme, motion, active, still }) {
     )
   }
   // Without motion the picture stands in for the video.
-  if (STAGE_MEDIA === 'video' && project.video && !still) return <Video project={project} active={active} />
+  if (STAGE_MEDIA === 'video' && project.video && !still) return <Video project={project} active={active} near={near} />
   return <Picture project={project} theme={theme} />
 }
 
@@ -208,14 +185,17 @@ export function ProjectStage({ projects, filterKey, header, onOpen }) {
   const headRef = useRef(null)
   const windowRef = useRef(null)
   const screens = useRef([])
+  const reels = useRef([])
   const captions = useRef([])
   const fills = useRef([])
   // What each project's model should do now (read by ModelStage).
   const motions = useRef(new Map())
   const [current, setCurrent] = useState(0)
+  // The first and last project to be seen in the window; two while a curtain is on its way.
+  const [first, setFirst] = useState(0)
+  const [last, setLast] = useState(0)
   const count = projects.length
-  const masks = useMemo(() => ditherMasks(), [])
-  // After the filter has changed, the first project dissolves in by time.
+  // After the filter has changed, the first project's curtain rises by time.
   const fade = useRef(1)
   const fadeFrame = useRef(0)
 
@@ -245,31 +225,44 @@ export function ProjectStage({ projects, filterKey, header, onOpen }) {
   const render = useCallback(() => {
     if (!trackRef.current || !count) return
     const { s } = position()
-    let shown = 0
+    const rise = (index) => curtain(s, index) * (index === 0 ? ramp(fade.current, 0, 1) : 1)
     projects.forEach((project, index) => {
       const screen = screens.current[index]
       const caption = captions.current[index]
       if (!screen || !caption) return
       const state = stateAt(s, index, count)
       const presence = state.presence * (index === 0 ? fade.current : 1)
-      shown = Math.max(shown, presence)
-      dissolve(screen, masks, presence)
+      const up = rise(index)
+      const covered = index < count - 1 ? rise(index + 1) : 0
+      const visible = up > 0 && covered < 1
+      screen.style.visibility = visible ? '' : 'hidden'
+      // The first one is opened by the window itself (below), except after a new filter.
+      screen.style.clipPath = index === 0 && fade.current >= 1 ? '' : reveal(up)
+      // The picture follows its curtain, and gives way a little to the next one.
+      const reel = reels.current[index]
+      if (reel) reel.style.transform = `translate3d(0, ${((index === 0 ? 0 : 1 - up) * 18 - covered * 10).toFixed(2)}%, 0)`
       caption.style.visibility = presence > 0 ? '' : 'hidden'
       caption.style.opacity = presence
       caption.style.transform = `translate3d(0, ${(1 - state.arrive) * 24 - state.leave * 24}px, 0)`
-      screen.style.transform = `scale(${1.04 - 0.04 * state.arrive + 0.02 * state.leave})`
       const motion = motionFor(project.slug).current
       motion.explode = index === 0 ? Math.max(state.explode, 1 - fade.current) : state.explode
       motion.turn = state.turn
-      motion.shown = presence > 0
+      motion.shown = visible
       motion.wake?.()
       const fill = fills.current[index]
       if (fill) fill.style.transform = `scaleX(${Math.min(1, Math.max(0, s - index))})`
     })
-    // The window itself comes and goes with the first project.
-    if (windowRef.current) windowRef.current.style.opacity = s < 0 ? shown : 1
-    setCurrent(Math.max(0, Math.min(count - 1, Math.floor(s))))
-  }, [projects, count, masks, position])
+    // The window opens from below and grows into place.
+    const opened = curtain(s, 0)
+    if (windowRef.current) {
+      windowRef.current.style.clipPath = reveal(opened)
+      windowRef.current.style.transform = opened >= 1 ? '' : `scale(${(0.9 + 0.1 * opened).toFixed(4)})`
+    }
+    const clamp = (index) => Math.max(0, Math.min(count - 1, Math.floor(index)))
+    setCurrent(clamp(s))
+    setFirst(clamp(s - 0.2))
+    setLast(clamp(s + 0.2))
+  }, [projects, count, position])
 
   const scrollToStep = useCallback((target) => {
     const { step } = position()
@@ -315,7 +308,7 @@ export function ProjectStage({ projects, filterKey, header, onOpen }) {
     }
   }, [render, position, scrollToStep, reducedMotion, count, theme])
 
-  // A changed filter: back to the first project of the new list, which dissolves in.
+  // A changed filter: back to the first project of the new list, whose curtain rises.
   const shownFilter = useRef(filterKey)
   useEffect(() => {
     if (shownFilter.current === filterKey || reducedMotion) return
@@ -383,7 +376,20 @@ export function ProjectStage({ projects, filterKey, header, onOpen }) {
                 style={fill(entry)}
                 aria-hidden={index !== current}
               >
-                <Media project={entry} theme={theme} motion={motionFor(entry.slug)} active={index === current} />
+                <div
+                  ref={(node) => {
+                    reels.current[index] = node
+                  }}
+                  className={styles.reel}
+                >
+                  <Media
+                    project={entry}
+                    theme={theme}
+                    motion={motionFor(entry.slug)}
+                    active={index >= first && index <= last}
+                    near={Math.abs(index - current) <= 1}
+                  />
+                </div>
               </div>
             ))}
             {project && <Hit project={project} onOpen={onOpen} />}
