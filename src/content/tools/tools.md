@@ -28,4 +28,10 @@ Shapr3D:
   url: https://www.shapr3d.com/
 ZMK:
   url: https://zmk.dev/
+Arduino:
+  url: https://www.arduino.cc/
+EasyEDA:
+  url: https://easyeda.com/
+Aseprite:
+  url: https://www.aseprite.org/
 ---
