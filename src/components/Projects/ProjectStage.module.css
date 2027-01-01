@@ -40,6 +40,15 @@
 
 /* All projects lie in the same place, inside one frame; which one is seen is set from the
    scroll position. */
+.screens {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  /* Keeps Safari's rounded corners on what moves inside. */
+  isolation: isolate;
+}
+
 .window::after {
   content: '';
   position: absolute;
@@ -63,7 +72,6 @@
   background-color: var(--color-bg);
   background-image: var(--dot-pattern);
   background-size: var(--grid-size) var(--grid-size);
-  background-attachment: fixed;
 }
 
 /* What moves inside a screen while its curtain rises. */
@@ -294,6 +302,28 @@
     flex: none;
     width: 100%;
   }
+}
+
+/* Touch screens: the curtain and the texts change by themselves (see curtain() in
+   ProjectStage.jsx). A screen stays visible until the next one has covered it. */
+.stepped .window {
+  transition:
+    opacity 0.3s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepped .screen,
+.stepped .reel {
+  transition:
+    transform 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0.7s;
+}
+
+.stepped .caption {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s;
 }
 
 /* Without motion: no pinning, one project below the other. */

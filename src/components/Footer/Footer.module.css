@@ -309,6 +309,29 @@
   }
 }
 
+/* Phones and tablets: as high as the screen with the bars away, which does not change
+   while you scroll (100dvh does, and the page is laid out anew each time). The room for
+   the bars is kept free at the top, where the footer ends up when they are out. */
+@media (hover: none) and (pointer: coarse) {
+  .footer {
+    min-height: 100lvh;
+  }
+
+  .inner {
+    padding-top: calc(var(--header-height) + var(--space-4) + 100lvh - 100svh);
+  }
+
+  /* Squeezed away instead of resized, which needs no new layout while scrolling. */
+  .edge {
+    height: var(--grid-size);
+    border-radius: 0 0 var(--grid-size) var(--grid-size);
+    background-attachment: scroll;
+    box-shadow: 0 var(--space-2) var(--space-5) rgb(0 0 0 / 0.3);
+    transform: scaleY(var(--edge, 0));
+    transform-origin: top;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .links li {
     transition-delay: 0s;
