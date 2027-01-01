@@ -11,7 +11,7 @@ links:
   - type: poster
     url: https://github.com/robnmayr/toma-to/blob/main/docs/toma-to-poster.pdf
 radar:
-  research: 1
+  research: 0
   interaction: 4
   design: 4
   software: 3
@@ -41,7 +41,7 @@ gallery:
     size: small
   - file: render.webp
     size: large
-model: model.glb           # the printed parts of the repository's STL files, put together in Blender
+model: model.glb           # the whole device from Blender: case, electronics, screws and wires
 modelView:
   elevation: 52
   azimuth: -14

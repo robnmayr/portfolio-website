@@ -10,9 +10,15 @@ import { explodable, prepareParts } from './splitParts'
 // With `auto` (for a file without named parts) every separate body moves by itself
 // (splitParts.js).
 //
+// Objects whose name starts with `wires_` are rigid cables between parts. They are no parts
+// of their own: they show only while the model is together, as apart they would hang in the
+// air.
+//
 // With named parts the model can also put itself together after loading (`assemble`): from
-// apart, layer by layer from the bottom. A part with a `_wave` value per vertex (0..1, e.g. a
-// keyboard's keys from left to right) lands piece by piece, as a wave.
+// apart, the bottom layer stays where it is and the others come down onto it one after the
+// other; with the last piece the whole model glides to the middle. A part with a `_wave`
+// value per vertex (0..1, e.g. a keyboard's keys from left to right) lands piece by piece, as
+// a wave.
 //
 // Returns null when there is nothing to take apart, else `object` (to be shown instead of the
 // given one), `set(k)` (0 = together, 1 = apart) and `apart`, the bounds when fully apart.
@@ -26,6 +32,25 @@ const SAME_LEVEL = 0.05 // parts whose middles differ by less than this share of
 const LAYER_STEP = 0.25
 const WAVE = 0.8
 const LANDING = 0.7
+
+const isWires = (object) => Boolean(object.userData.name?.startsWith('wires_'))
+
+// The wires show only when the model is neither apart nor still putting itself together.
+function wiring(wires) {
+  let apart = false
+  let assembling = false
+  const show = () => wires.forEach((wire) => (wire.visible = !apart && !assembling))
+  return {
+    setApart: (value) => {
+      apart = value
+      show()
+    },
+    setAssembling: (value) => {
+      assembling = value
+      show()
+    },
+  }
+}
 
 function namedParts(object) {
   let root = object
@@ -42,57 +67,91 @@ function namedParts(object) {
   return parts.length > 1 && parts.every((part) => part.userData.name) ? parts : null
 }
 
+const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10)
+
 // The assembly happens in the vertex shader, so that single keys can move without being
 // objects of their own.
 function assembly(layers, shift) {
   const time = { value: 0 }
+  const settle = { value: 0 } // when the last piece sets off
   const materials = new Set()
-  layers.forEach((layer, number) => {
+  let begin = -LAYER_STEP
+  let below = 0 // the latest start of a piece that moves, in the layers underneath
+  layers.forEach((layer) => {
+    const meshes = []
     for (const { part } of layer.items) {
       part.traverse((mesh) => {
-        if (!mesh.isMesh) return
-        const count = mesh.geometry.attributes.position.count
-        const wave = mesh.geometry.attributes._wave
-        // How far above (or below) its place the layer starts, in the mesh's own coordinates.
-        const lift = new THREE.Vector3(0, layer.lift - shift, 0).applyMatrix3(
-          new THREE.Matrix3().setFromMatrix4(mesh.matrixWorld.clone().invert()),
-        )
-        const offsets = new Float32Array(count * 3)
-        const starts = new Float32Array(count)
-        for (let i = 0; i < count; i++) {
-          lift.toArray(offsets, i * 3)
-          starts[i] = number * LAYER_STEP + (wave ? wave.getX(i) * WAVE : 0)
-        }
-        mesh.geometry.setAttribute('aAssemble', new THREE.BufferAttribute(offsets, 3))
-        mesh.geometry.setAttribute('aStart', new THREE.BufferAttribute(starts, 1))
-        mesh.frustumCulled = false
-        for (const material of [mesh.material].flat()) materials.add(material)
+        if (mesh.isMesh) meshes.push(mesh)
       })
+    }
+    // Whatever lands as a whole would pass through pieces underneath that have not set off
+    // yet. (A wave does not: it reaches each place after the wave below it.)
+    const whole = meshes.some((mesh) => !mesh.geometry.attributes._wave)
+    begin = Math.max(begin + LAYER_STEP, whole ? below : 0)
+    for (const mesh of meshes) {
+      const count = mesh.geometry.attributes.position.count
+      const wave = mesh.geometry.attributes._wave
+      // Both heights in the mesh's own coordinates: how far above the bottom layer this one
+      // starts, and how far below its place the bottom layer waits.
+      const toMesh = new THREE.Matrix3().setFromMatrix4(mesh.matrixWorld.clone().invert())
+      const drop = new THREE.Vector3(0, layer.lift, 0).applyMatrix3(toMesh)
+      const glide = new THREE.Vector3(0, shift, 0).applyMatrix3(toMesh)
+      const drops = new Float32Array(count * 3)
+      const glides = new Float32Array(count * 3)
+      const starts = new Float32Array(count)
+      for (let i = 0; i < count; i++) {
+        drop.toArray(drops, i * 3)
+        glide.toArray(glides, i * 3)
+        starts[i] = begin + (wave ? wave.getX(i) * WAVE : 0)
+        settle.value = Math.max(settle.value, starts[i])
+        if (layer.lift > 0) below = Math.max(below, starts[i])
+      }
+      mesh.geometry.setAttribute('aDrop', new THREE.BufferAttribute(drops, 3))
+      mesh.geometry.setAttribute('aGlide', new THREE.BufferAttribute(glides, 3))
+      mesh.geometry.setAttribute('aStart', new THREE.BufferAttribute(starts, 1))
+      mesh.frustumCulled = false
+      for (const material of [mesh.material].flat()) materials.add(material)
     }
   })
   materials.forEach((material) => {
     material.onBeforeCompile = (shader) => {
       shader.uniforms.uAssemble = time
+      shader.uniforms.uSettle = settle
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nattribute vec3 aAssemble;\nattribute float aStart;\nuniform float uAssemble;')
+        .replace(
+          '#include <common>',
+          `#include <common>
+          attribute vec3 aDrop;
+          attribute vec3 aGlide;
+          attribute float aStart;
+          uniform float uAssemble;
+          uniform float uSettle;
+          float landed(float start) {
+            float t = clamp((uAssemble - start) / ${LANDING.toFixed(3)}, 0.0, 1.0);
+            return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+          }`,
+        )
         .replace(
           '#include <begin_vertex>',
           `#include <begin_vertex>
-          float landed = clamp((uAssemble - aStart) / ${LANDING.toFixed(3)}, 0.0, 1.0);
-          transformed += aAssemble * (1.0 - landed * landed * landed * (landed * (landed * 6.0 - 15.0) + 10.0));`,
+          transformed += aDrop * (1.0 - landed(aStart)) - aGlide * (1.0 - landed(uSettle));`,
         )
     }
     material.customProgramCacheKey = () => 'assemble'
   })
   return {
-    seconds: (layers.length - 1) * LAYER_STEP + WAVE + LANDING,
+    seconds: settle.value + LANDING,
+    // Returns how far the model as a whole has come to the middle (0..1).
     set: (seconds) => {
       time.value = seconds
+      return ease(Math.min(Math.max((seconds - settle.value) / LANDING, 0), 1))
     },
   }
 }
 
-function byParts(object, parts) {
+function byParts(object, named) {
+  const parts = named.filter((part) => !isWires(part))
+  const wires = wiring(named.filter(isWires))
   object.updateMatrixWorld(true)
   const bounds = new THREE.Box3().setFromObject(object)
   const size = bounds.getSize(new THREE.Vector3())
@@ -134,11 +193,24 @@ function byParts(object, parts) {
       return { part, home, away }
     }),
   )
+  const assemble = assembly(layers, shift)
+  // It starts apart (the assembly's time is 0), unless the caller sets it to its end at once.
+  wires.setAssembling(true)
   return {
     object,
     apart,
-    set: (k) => moves.forEach(({ part, home, away }) => part.position.lerpVectors(home, away, k)),
-    assemble: assembly(layers, shift),
+    set: (k) => {
+      moves.forEach(({ part, home, away }) => part.position.lerpVectors(home, away, k))
+      wires.setApart(k > 0)
+    },
+    assemble: {
+      seconds: assemble.seconds,
+      set: (seconds) => {
+        const settled = assemble.set(seconds)
+        wires.setAssembling(seconds < assemble.seconds)
+        return settled
+      },
+    },
   }
 }
 

@@ -1238,12 +1238,10 @@ export function createDitheredObject(
     if (assembleAt === null || !explosion?.assemble) return;
     const { seconds, set } = explosion.assemble;
     assembleAt = reducedMotion ? seconds : assembleAt + delta;
-    set(Math.max(assembleAt, 0));
-    // The size follows here too.
-    const t = Math.min(Math.max(assembleAt / seconds, 0), 1);
-    const eased = t * t * (3 - 2 * t);
-    modelBox.min.lerpVectors(apartBox.min, closedBox.min, eased);
-    modelBox.max.lerpVectors(apartBox.max, closedBox.max, eased);
+    const settled = set(Math.max(assembleAt, 0));
+    // The size follows here too: as large as apart until the model glides to the middle.
+    modelBox.min.lerpVectors(apartBox.min, closedBox.min, settled);
+    modelBox.max.lerpVectors(apartBox.max, closedBox.max, settled);
     fitToView();
     if (assembleAt >= seconds) {
       assembleAt = null;
