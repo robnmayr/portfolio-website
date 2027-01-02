@@ -45,10 +45,14 @@ export function runPreloader(tasks) {
 
   const leave = () => {
     screen.classList.add('is-leaving')
-    document.documentElement.classList.remove('is-preloading')
     app.removeAttribute('inert')
     window.setTimeout(show, REVEAL_AFTER)
-    window.setTimeout(() => screen.remove(), REMOVE_AFTER)
+    window.setTimeout(() => {
+      screen.remove()
+      // Not any earlier: Safari drops the curtain's transition (the screen then just
+      // disappears) if the page's scroll lock is lifted while it starts.
+      document.documentElement.classList.remove('is-preloading')
+    }, REMOVE_AFTER)
   }
 
   // The app's code being here is the first 40 percent, the tasks are the rest.

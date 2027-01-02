@@ -102,8 +102,8 @@
     "semantic_hash": "68d7bf96119bd9147b0e96a0010aaec8"
   },
   "index.html": {
-    "mtime": 1798842546.5111923,
-    "seen": 1798842734.011604,
+    "mtime": 1798884588.0719934,
+    "seen": 1798884591.17603,
     "ast_hash": "3d984750f4102ed279d61151e4e6f0be",
     "semantic_hash": ""
   },
@@ -1056,9 +1056,9 @@
     "semantic_hash": ""
   },
   "src/lib/preloader.js": {
-    "mtime": 1798842546.5242586,
-    "seen": 1798842734.0115998,
-    "ast_hash": "46e796bee3a0a51cb98df6d8f9bf43a4",
+    "mtime": 1798884571.4244537,
+    "seen": 1798884591.176026,
+    "ast_hash": "108caf4e979d66dfaeee2eada245cbae",
     "semantic_hash": ""
   },
   "public/robots.txt": {
@@ -1068,21 +1068,21 @@
     "semantic_hash": ""
   },
   "src/content/projects/toma-to/de.md": {
-    "mtime": 1798842546.5175605,
-    "seen": 1798842734.0116282,
-    "ast_hash": "7a3c3ac29e7ffc0b1aa3c76cc2c207e2",
+    "mtime": 1798845442.7445285,
+    "seen": 1798884591.176055,
+    "ast_hash": "fc92b25da8e7bb36069c45c6d69027ed",
     "semantic_hash": ""
   },
   "src/content/projects/toma-to/en.md": {
-    "mtime": 1798842546.5176196,
-    "seen": 1798842734.011629,
-    "ast_hash": "7cbd5cb1db5dada149acc0223f2f6c39",
+    "mtime": 1798845442.7448015,
+    "seen": 1798884591.1760561,
+    "ast_hash": "3fb989352f301acf913a48442559810d",
     "semantic_hash": ""
   },
   "src/content/projects/toma-to/project.md": {
-    "mtime": 1798843945.7113488,
-    "seen": 1798844566.797538,
-    "ast_hash": "9dd84c6c5d8f1b06fac0847d0e57ce7e",
+    "mtime": 1798882620.0369966,
+    "seen": 1798884591.1760561,
+    "ast_hash": "a6cb82e37def037d4b3158adc7c49a8a",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
@@ -1103,64 +1103,52 @@
     "ast_hash": "169255f94ab0a83e10664236755697b8",
     "semantic_hash": ""
   },
-  "src/content/projects/toma-to/pcb.webp": {
-    "mtime": 1798842546.5209877,
-    "seen": 1798842734.011672,
-    "ast_hash": "a62587e53147d0c8cd5f80986f0760f7",
-    "semantic_hash": ""
-  },
-  "src/content/projects/toma-to/photo-device.webp": {
-    "mtime": 1798842546.5210981,
-    "seen": 1798842734.011672,
-    "ast_hash": "b7abafbaa4e5c89bd5af85e008e0aea6",
-    "semantic_hash": ""
-  },
-  "src/content/projects/toma-to/photo-focus.webp": {
-    "mtime": 1798842546.5211792,
-    "seen": 1798842734.011673,
-    "ast_hash": "9f9d6484809d99d8014e92600562b7b8",
-    "semantic_hash": ""
-  },
-  "src/content/projects/toma-to/photo-in-hand.webp": {
-    "mtime": 1798842546.5212853,
-    "seen": 1798842734.0116742,
-    "ast_hash": "d31dc036fcd850d11d2f5a7a129b07f8",
-    "semantic_hash": ""
-  },
-  "src/content/projects/toma-to/photo-inside.webp": {
-    "mtime": 1798842546.5213583,
-    "seen": 1798842734.0116742,
-    "ast_hash": "cfe80a83fa2c67530cff5e8b44ee6432",
-    "semantic_hash": ""
-  },
   "src/content/projects/toma-to/photo-timer.webp": {
     "mtime": 1798842546.5214136,
     "seen": 1798842734.011675,
     "ast_hash": "1332e03706cce94902b0317f2d877821",
     "semantic_hash": ""
   },
-  "src/content/projects/toma-to/poster.webp": {
-    "mtime": 1798842546.5215814,
-    "seen": 1798842734.011675,
-    "ast_hash": "e2b32f5d0b7e5e966cd1bb25963050db",
-    "semantic_hash": ""
-  },
-  "src/content/projects/toma-to/render.webp": {
-    "mtime": 1798842546.522544,
-    "seen": 1798842734.0116758,
-    "ast_hash": "2afa6949f00fad58b5bd8ffb9b232bfb",
-    "semantic_hash": ""
-  },
-  "src/content/projects/toma-to/wireframe.webp": {
-    "mtime": 1798842546.522679,
-    "seen": 1798842734.011677,
-    "ast_hash": "c3eaf6318b177b105470a41d7a47db45",
-    "semantic_hash": ""
-  },
   "src/content/projects/futura/reveal-small.mp4": {
     "mtime": 1798842546.5170856,
     "seen": 1798842734.011679,
     "ast_hash": "47e09e840d9202728db2815b5550e6d0",
+    "semantic_hash": ""
+  },
+  "src/content/projects/toma-to/render-desk.webp": {
+    "mtime": 1798845442.6417766,
+    "seen": 1798884591.176096,
+    "ast_hash": "f4751ea9ba963f1dee4992e76572d056",
+    "semantic_hash": ""
+  },
+  "src/content/projects/toma-to/render-focus.webp": {
+    "mtime": 1798845442.3886156,
+    "seen": 1798884591.176096,
+    "ast_hash": "c91da4c51178ac0e2dc788fb1a067236",
+    "semantic_hash": ""
+  },
+  "src/content/projects/toma-to/render-inside.webp": {
+    "mtime": 1798845442.518253,
+    "seen": 1798884591.176097,
+    "ast_hash": "826fe098111529dcf5ca12eb1155ff72",
+    "semantic_hash": ""
+  },
+  "src/content/projects/toma-to/render-sleep.webp": {
+    "mtime": 1798845442.268758,
+    "seen": 1798884591.176098,
+    "ast_hash": "1d4820ecd7d616f3706bff04804cd096",
+    "semantic_hash": ""
+  },
+  "src/content/projects/toma-to/reveal-small.mp4": {
+    "mtime": 1798882620.0034246,
+    "seen": 1798884591.176102,
+    "ast_hash": "5f403fee490e87d9e8f00cc2e28d3c14",
+    "semantic_hash": ""
+  },
+  "src/content/projects/toma-to/reveal.mp4": {
+    "mtime": 1798882620.002553,
+    "seen": 1798884591.176102,
+    "ast_hash": "2d623354b19b2bdaadd6df62f26b6666",
     "semantic_hash": ""
   },
   "package-lock.json": {
